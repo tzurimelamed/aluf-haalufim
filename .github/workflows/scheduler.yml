@@ -4,7 +4,7 @@ name: scheduler
 # Saturday rotation, reminders) and send queued push notifications.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '3-59/10 * * * *'   # minutes 3,13,23… — avoids GitHub's busy top of the hour
   workflow_dispatch: {}
 
 permissions:
