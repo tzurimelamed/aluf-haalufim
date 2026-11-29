@@ -34,7 +34,7 @@ function recipients(st, tokens, to) {
 
 async function main() {
   const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
-  if (!sa.project_id) throw new Error('Missing FIREBASE_SERVICE_ACCOUNT secret');
+  if (!sa.project_id) { console.log('FIREBASE_SERVICE_ACCOUNT secret not set yet — skipping.'); return; }
   admin.initializeApp({ credential: admin.credential.cert(sa) });
   const db = admin.firestore();
   const stateRef = db.doc('family/state');
