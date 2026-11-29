@@ -8,4 +8,4 @@ export const FIREBASE_CONFIG = {
   appId: "1:979436257195:web:4180b1982ce888b1c79cee",
 };
 // Firebase Console → Project settings → Cloud Messaging → Web Push certificates → "Key pair"
-export const VAPID_KEY = "";
+export const VAPID_KEY = "BMhsUVLhpgClrVdjg03eui8PK7e5D6phxkM-2QXP6gDy28KwtEgIg2YwQbvlIlGNgET7GV6yXZjpHj_wRxgeUBA";
