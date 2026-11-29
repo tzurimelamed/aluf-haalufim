@@ -2,2071 +2,240 @@
 <html dir="rtl" lang="he">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>אלוף האלופים</title>
+<meta name="theme-color" content="#7B3F61">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="אלוף האלופים">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#7B3F61">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%237B3F61'/%3E%3Ctext x='50%25' y='58%25' font-size='96' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%237B3F61'/%3E%3Ctext x='50%25' y='58%25' font-size='96' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8F%86%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#FFF8ED;
-    --paper:#FFFCF6;
-    --surface:#FFFFFF;
-    --ink:#3A2E2A;
-    --ink-soft:#7C6F63;
-    --primary:#7B3F61;
-    --primary-dark:#5E2F4A;
-    --primary-light:#A8637F;
-    --gold:#E8A93C;
-    --gold-dark:#C68A24;
-    --sage:#6B9080;
-    --sage-dark:#517265;
-    --coral:#E76F51;
-    --coral-dark:#C6543A;
-    --sky:#4C8CA8;
-    --sky-dark:#396C84;
-    --line:#EFE4D0;
-    --shadow: 0 2px 10px rgba(58,46,42,0.08);
-    --radius: 18px;
-  }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Heebo', sans-serif;
-    min-height:100vh;
-    -webkit-tap-highlight-color: transparent;
-  }
-  h1,h2,h3,.display{
-    font-family:'Rubik', sans-serif;
-    font-weight:800;
-    letter-spacing:-0.01em;
-  }
-  #app{
-    max-width:520px;
-    margin:0 auto;
-    min-height:100vh;
-    background:var(--paper);
-    display:flex;
-    flex-direction:column;
-    position:relative;
-    box-shadow: var(--shadow);
-  }
-  .header{
-    background:var(--primary);
-    color:#fff;
-    padding:16px 18px 14px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-  }
-  .header .title{
-    font-family:'Rubik',sans-serif;
-    font-weight:800;
-    font-size:20px;
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .header .sub{
-    font-size:12px;
-    opacity:0.85;
-    font-weight:400;
-    font-family:'Heebo',sans-serif;
-  }
-  .icon-btn{
-    background:rgba(255,255,255,0.15);
-    border:none;
-    color:#fff;
-    border-radius:12px;
-    padding:8px 12px;
-    font-size:13px;
-    cursor:pointer;
-    font-family:'Heebo',sans-serif;
-  }
-  .content{
-    flex:1;
-    padding:16px 16px 90px;
-    overflow-y:auto;
-  }
-  .tabbar{
-    position:sticky;
-    top:0;
-    z-index:5;
-    display:flex;
-    gap:6px;
-    overflow-x:auto;
-    padding:10px 12px;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
-  }
-  .tabbar::-webkit-scrollbar{display:none;}
-  .tab-chip{
-    flex:0 0 auto;
-    padding:8px 14px;
-    border-radius:999px;
-    background:var(--surface);
-    border:1px solid var(--line);
-    color:var(--ink-soft);
-    font-size:13px;
-    font-weight:700;
-    cursor:pointer;
-    white-space:nowrap;
-  }
-  .tab-chip.active{
-    background:var(--primary);
-    color:#fff;
-    border-color:var(--primary);
-  }
-  .bottom-nav{
-    position:fixed;
-    bottom:0; left:50%; transform:translateX(-50%);
-    width:100%; max-width:520px;
-    background:var(--surface);
-    border-top:1px solid var(--line);
-    display:flex;
-    z-index:10;
-    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-  }
-  .nav-btn{
-    flex:1;
-    background:none;
-    border:none;
-    padding:8px 4px;
-    text-align:center;
-    color:var(--ink-soft);
-    font-family:'Heebo',sans-serif;
-    font-size:12px;
-    font-weight:700;
-    cursor:pointer;
-    border-radius:12px;
-  }
-  .nav-btn .emoji{display:block;font-size:20px;margin-bottom:2px;}
-  .nav-btn.active{color:var(--primary); background:#F6ECF1;}
+:root{
+  --plum:#7B3F61; --plum-deep:#4A2240; --plum-wash:#F1E6EE; --plum-line:#E6D8E1;
+  --gold:#E8A93C; --gold-deep:#B97F1E; --gold-wash:#FBEFD7;
+  --sage:#6B9080; --sage-wash:#E3EEE8;
+  --coral:#E76F51; --coral-wash:#FBE3DC;
+  --sky:#4C8CA8; --sky-wash:#E0EEF4;
+  --ink:#2E1F2A; --muted:#7C6A77; --bg:#F7F2F5; --surface:#FFFFFF;
+  --r-big:28px; --r:16px; --r-s:10px;
+  --display:'Secular One','Assistant',sans-serif; --body:'Assistant',system-ui,sans-serif;
+  --tab-h:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45;min-height:100vh;
+  padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 12px)}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink);width:100%;padding:11px 12px;border:1.5px solid var(--plum-line);border-radius:var(--r-s);background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--plum)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0}
+#app{max-width:560px;margin:0 auto}
+.muted{color:var(--muted)} .small{font-size:14px}
 
-  .card{
-    background:var(--surface);
-    border-radius:var(--radius);
-    padding:16px;
-    box-shadow:var(--shadow);
-    margin-bottom:14px;
-    border:1px solid var(--line);
-  }
-  .card h3{margin:0 0 10px; font-size:16px; color:var(--primary-dark);}
-  .row{display:flex; align-items:center; gap:10px;}
-  .row.between{justify-content:space-between;}
-  .row.wrap{flex-wrap:wrap;}
-  .muted{color:var(--ink-soft); font-size:13px;}
-  .btn{
-    border:none;
-    border-radius:14px;
-    padding:11px 16px;
-    font-family:'Heebo',sans-serif;
-    font-weight:700;
-    font-size:14px;
-    cursor:pointer;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    justify-content:center;
-  }
-  .btn-primary{background:var(--primary); color:#fff;}
-  .btn-gold{background:var(--gold); color:#4A340A;}
-  .btn-sage{background:var(--sage); color:#fff;}
-  .btn-coral{background:var(--coral); color:#fff;}
-  .btn-sky{background:var(--sky); color:#fff;}
-  .btn-outline{background:#fff; color:var(--primary); border:1.5px solid var(--primary);}
-  .btn-ghost{background:transparent; color:var(--ink-soft); border:1px solid var(--line);}
-  .btn-block{width:100%;}
-  .btn-lg{padding:16px; font-size:17px; border-radius:18px;}
-  .btn:disabled{opacity:0.45; cursor:not-allowed;}
+/* ---------- headers ---------- */
+.kid-head,.parent-head{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:var(--plum);color:#fff}
+.who{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.who small{display:block;opacity:.75;font-size:13px;line-height:1}
+.who b{font-family:var(--display);font-size:22px;line-height:1.1}
+.avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.16);font-size:22px;flex:none}
+.avatar.s{width:36px;height:36px;font-size:19px;background:var(--plum-wash)}
+.coin{display:flex;align-items:baseline;gap:2px;background:var(--gold);color:var(--plum-deep);border-radius:999px;padding:6px 14px 4px;box-shadow:inset 0 -3px 0 var(--gold-deep);font-family:var(--display);font-size:20px}
+.coin small{font-size:14px}
+.icon-btn{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:6px 12px;font-size:14px}
+.brand{display:flex;align-items:center;gap:8px;flex:1;font-family:var(--display);font-size:20px}
+.brand svg{width:30px;height:30px}
 
-  .input, select, textarea{
-    width:100%;
-    border:1.5px solid var(--line);
-    border-radius:12px;
-    padding:11px 12px;
-    font-family:'Heebo',sans-serif;
-    font-size:14px;
-    background:#fff;
-    color:var(--ink);
-  }
-  label.field-label{
-    font-size:12px;
-    font-weight:700;
-    color:var(--ink-soft);
-    margin-bottom:4px;
-    display:block;
-  }
-  .field{margin-bottom:12px;}
+.content{padding:16px}
 
-  .chip{
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    padding:5px 10px;
-    border-radius:999px;
-    font-size:12px;
-    font-weight:700;
-  }
-  .chip-gold{background:#FCEFD6; color:var(--gold-dark);}
-  .chip-sage{background:#E4EEE9; color:var(--sage-dark);}
-  .chip-coral{background:#FBE4DD; color:var(--coral-dark);}
-  .chip-sky{background:#E2EFF4; color:var(--sky-dark);}
-  .chip-muted{background:#F1EAE0; color:var(--ink-soft);}
+/* ---------- the "today" scoreboard (the one bold element) ---------- */
+.today{border-radius:var(--r-big);padding:22px 20px 20px;color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.today::after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;border:22px solid rgba(255,255,255,.07)}
+.t-plum{background:var(--plum)} .t-gold{background:#9A6A1C} .t-sage{background:var(--sage)} .t-coral{background:#B8503A} .t-sky{background:var(--sky)} .t-calm{background:#8A7A86}
+.today-kicker{margin:0 0 4px;font-size:14px;opacity:.8}
+.today-task{font-size:30px;line-height:1.15}
+.today-desc{margin:6px 0 0;opacity:.85;font-size:15px}
+.today-body{margin-top:18px;position:relative;z-index:1}
+.due{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.due span{opacity:.8} .due b{font-family:var(--display);font-size:26px} .due em{font-style:normal;background:rgba(255,255,255,.16);border-radius:999px;padding:2px 10px;font-size:14px}
+.btn-done{display:block;width:100%;border:none;border-radius:999px;background:var(--gold);color:var(--plum-deep);font-family:var(--display);font-size:28px;padding:16px 0 18px;box-shadow:inset 0 -6px 0 var(--gold-deep),0 8px 18px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s}
+.btn-done:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 var(--gold-deep),0 3px 8px rgba(0,0,0,.18)}
+.btn-ghost-light{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.55);font-weight:700;color:#fff;border-radius:999px;padding:11px}
+.minor-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.link-light{background:none;border:none;color:#fff;text-decoration:underline;text-underline-offset:3px;padding:4px 0;opacity:.9}
+.pill-light{background:rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:14px}
+.state-line{margin:0;font-size:19px;font-weight:700} .state-line.big{font-family:var(--display);font-weight:400;font-size:26px}
+.state-sub{margin:4px 0 0;opacity:.85}
+.fix-note{background:rgba(255,255,255,.15);border-radius:var(--r-s);padding:10px 12px;margin-bottom:12px}
 
-  .avatar{
-    width:44px;height:44px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:22px;
-    flex:0 0 auto;
-    border:2px solid #fff;
-    box-shadow:0 0 0 2px var(--line);
-  }
-  .avatar.lg{width:64px;height:64px;font-size:32px;}
+/* ---------- plain sections: no card chrome, just structure ---------- */
+.plain{background:var(--surface);border-radius:var(--r);padding:16px;margin-bottom:14px}
+.plain h3{font-size:19px;color:var(--plum-deep);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.plain h3 .count,.inbox h3 em{font-style:normal;font-family:var(--body);font-weight:800;font-size:14px;background:var(--plum);color:#fff;border-radius:999px;padding:0 9px}
+.accent-sky{box-shadow:inset 4px 0 0 var(--sky)}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--plum-line);flex-wrap:wrap}
+.row:first-child{border-top:none}
+.row-main{flex:1;min-width:150px;display:flex;flex-direction:column}
+.row-main .muted{font-size:14px}
+.row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-block;align-self:flex-start;background:var(--plum-wash);color:var(--plum-deep);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.p-sage{background:var(--sage-wash);color:#3E6354} .p-gold{background:var(--gold-wash);color:#8A5D12} .p-coral{background:var(--coral-wash);color:#A2412B}
+.x{background:none;border:none;color:var(--muted);padding:4px 6px}
+.pos{color:#3E6354} .neg{color:#A2412B}
 
-  /* Week trail - signature element */
-  .trail{
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    position:relative;
-    padding:6px 2px 0;
-  }
-  .trail::before{
-    content:"";
-    position:absolute;
-    top:20px; right:22px; left:22px;
-    height:3px;
-    background:var(--line);
-    z-index:0;
-    border-radius:3px;
-  }
-  .trail-day{
-    position:relative;
-    z-index:1;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:5px;
-    flex:1;
-    cursor:default;
-  }
-  .trail-dot{
-    width:40px;height:40px;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:17px;
-    border:3px solid var(--line);
-    background:#fff;
-    color:var(--ink-soft);
-    font-weight:700;
-  }
-  .trail-dot.today{box-shadow:0 0 0 3px #F6ECF1;}
-  .trail-dot.pending{border-color:var(--line); background:#fff;}
-  .trail-dot.waiting{border-color:var(--gold); background:#FCEFD6; color:var(--gold-dark);}
-  .trail-dot.approved{border-color:var(--sage); background:var(--sage); color:#fff;}
-  .trail-dot.needsfix{border-color:var(--coral); background:#FBE4DD; color:var(--coral-dark);}
-  .trail-dot.opensnatch{border-color:var(--sky); background:var(--sky); color:#fff;}
-  .trail-dot.inactive{border-color:#C9BEB0; background:#EDE6DA; color:#9C8F7E; border-style:dashed;}
-  .trail-dot.clickable{cursor:pointer;}
-  .trail-label{font-size:11px; color:var(--ink-soft); font-weight:700;}
+/* ---------- inbox (parent's first job) ---------- */
+.inbox{background:var(--gold-wash);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.inbox h3{font-size:19px;color:#6E4A0E;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.inbox.calm{background:var(--sage-wash)} .inbox.calm h3{color:#3E6354;margin:0}
+.inbox .row{border-top-color:#EEDCB6}
 
-  .empty-state{
-    text-align:center;
-    padding:36px 16px;
-    color:var(--ink-soft);
-  }
-  .empty-state .emoji{font-size:40px; display:block; margin-bottom:10px;}
+/* ---------- week track: 7 medals ---------- */
+.track{list-style:none;display:flex;justify-content:space-between;padding:4px 0 0;margin:0;position:relative}
+.track::before{content:"";position:absolute;top:21px;right:18px;left:18px;height:4px;border-radius:4px;background:var(--plum-line)}
+.medal{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
+.medal[role=button]{cursor:pointer}
+.disc{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;background:#fff;border:3px solid var(--plum-line);color:var(--muted)}
+.dlabel{font-size:12px;font-weight:700;color:var(--muted)}
+.is-today .disc{box-shadow:0 0 0 3px var(--gold)} .is-today .dlabel{color:var(--plum)}
+.m-approved .disc{background:var(--sage);border-color:var(--sage);color:#fff}
+.m-waiting .disc{background:var(--gold-wash);border-color:var(--gold);color:#8A5D12}
+.m-fix .disc{background:var(--coral-wash);border-color:var(--coral);color:#A2412B}
+.m-snatch .disc{background:var(--sky);border-color:var(--sky);color:#fff}
+.m-lost .disc{background:var(--sky-wash);border-color:var(--sky);color:var(--sky)}
+.m-missed .disc{background:var(--coral);border-color:var(--coral);color:#fff}
+.m-inactive .disc{background:transparent;border-style:dashed;color:#B5A6B0}
+.m-future .disc{opacity:.6}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:12px;font-size:12px;color:var(--muted)}
+.legend .lg{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px;vertical-align:-1px;border:2px solid var(--plum-line)}
+.lg.m-approved{background:var(--sage);border-color:var(--sage)} .lg.m-waiting{background:var(--gold-wash);border-color:var(--gold)} .lg.m-fix{background:var(--coral-wash);border-color:var(--coral)} .lg.m-snatch{background:var(--sky);border-color:var(--sky)} .lg.m-missed{background:var(--coral);border-color:var(--coral)} .lg.m-inactive{border-style:dashed}
 
-  .modal-overlay{
-    position:fixed; inset:0; background:rgba(58,46,42,0.45);
-    display:none; align-items:flex-end; justify-content:center;
-    z-index:50;
-  }
-  .modal-overlay.open{display:flex;}
-  .modal-box{
-    background:#fff;
-    width:100%; max-width:520px;
-    border-radius:20px 20px 0 0;
-    padding:20px 18px calc(20px + env(safe-area-inset-bottom));
-    max-height:85vh;
-    overflow-y:auto;
-  }
-  .modal-box h3{margin-top:0;}
-  .modal-close-row{display:flex; justify-content:flex-end; margin-bottom:6px;}
+/* parent board */
+.kid-rows{list-style:none;margin:0;padding:0}
+.kid-row{padding:12px 0;border-top:1px solid var(--plum-line)} .kid-row:first-child{border-top:none;padding-top:0}
+.kid-line{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.amt{font-family:var(--display);color:var(--plum)} .amt.big{font-size:24px}
+.money .btn-row{margin:6px 0 4px}
+details summary{cursor:pointer;font-weight:700;color:var(--plum);padding:6px 0}
+.set>summary{font-family:var(--display);font-weight:400;font-size:19px;color:var(--plum-deep);list-style:none}
+.set>summary::-webkit-details-marker{display:none}
+.set>summary::after{content:"＋";float:left;color:var(--muted)} .set[open]>summary::after{content:"－"}
+.set[open]>summary{margin-bottom:8px}
 
-  .kidrow{
-    display:flex; align-items:center; gap:12px;
-    padding:10px 0;
-    border-bottom:1px solid var(--line);
-  }
-  .kidrow:last-child{border-bottom:none;}
+/* week nav */
+.weeknav{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
+.nav-arrow{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--plum-line);background:#fff;font-size:24px;line-height:1;color:var(--plum)}
+.weeknav-mid{flex:1;text-align:center;display:flex;flex-direction:column}
+.weeknav-mid b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--plum-deep)}
+.weeknav-mid span{font-size:14px;color:var(--muted)}
+.link{background:none;border:none;color:var(--plum);text-decoration:underline;font-size:14px;padding:2px}
 
-  .progressbar{
-    height:10px; background:var(--line); border-radius:999px; overflow:hidden;
-  }
-  .progressbar > div{height:100%; background:var(--gold); border-radius:999px;}
+/* ---------- buttons ---------- */
+.btn{border:none;border-radius:999px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-s{padding:7px 13px;font-size:14px}
+.btn-big{width:100%;padding:15px;font-family:var(--display);font-weight:400;font-size:22px}
+.btn-plum{background:var(--plum);color:#fff} .btn-gold{background:var(--gold);color:var(--plum-deep);box-shadow:inset 0 -3px 0 var(--gold-deep)}
+.btn-sage{background:var(--sage);color:#fff} .btn-coral{background:var(--coral);color:#fff} .btn-sky{background:var(--sky);color:#fff}
+.btn-line{background:#fff;border:1.5px solid var(--plum-line);color:var(--plum-deep)}
+.btn:disabled{opacity:.4}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.teaser{display:block;width:100%;border:none;background:var(--sky);color:#fff;border-radius:var(--r);padding:14px;font-weight:700;font-size:17px;margin-bottom:14px;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--plum-line);background:#fff;border-radius:999px;padding:7px 13px;font-weight:600}
+.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.chip.av{font-size:20px;padding:4px 9px}
 
-  .task-perm-list{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
-  .perm-pill{
-    padding:5px 10px; border-radius:999px; font-size:12px; font-weight:700;
-    border:1.5px solid var(--line); cursor:pointer; background:#fff; color:var(--ink-soft);
-  }
-  .perm-pill.on{background:var(--primary); border-color:var(--primary); color:#fff;}
+/* ---------- kid "me" ---------- */
+.balance{background:var(--plum-deep);color:#fff;border-radius:var(--r-big);padding:20px;margin-bottom:14px;text-align:center}
+.balance p{margin:0;opacity:.75} .balance b{display:block;font-family:var(--display);font-weight:400;font-size:46px;color:var(--gold);line-height:1.2} .balance span{opacity:.75;font-size:14px}
+.bonus-steps{display:flex;gap:8px;margin:4px 0 8px}
+.bonus-steps i{flex:1;height:12px;border-radius:999px;background:var(--plum-line)} .bonus-steps i.on{background:var(--gold)}
+.streak{margin:8px 0 0;font-weight:700}
+.note-card{background:var(--plum-wash);border-radius:var(--r);padding:14px 16px;margin-bottom:14px}
+.note-card p{margin:6px 0 10px;font-size:14px;color:var(--muted)}
 
-  .login-wrap{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    min-height:100vh; padding:30px 24px; text-align:center;
-  }
-  .login-logo{font-size:52px; margin-bottom:6px;}
-  .login-wrap h1{font-size:26px; color:var(--primary-dark); margin:0 0 4px;}
-  .login-wrap p.tag{color:var(--ink-soft); margin:0 0 26px; font-size:14px;}
-  .login-card{width:100%; max-width:340px;}
-  .hint{font-size:12px; color:var(--ink-soft); margin-top:14px;}
+/* ---------- forms ---------- */
+.field{display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.field input,.field select,.field textarea{margin-top:4px;font-weight:400}
+.field-label{font-size:14px;font-weight:700;color:var(--muted);margin:4px 0 6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid7{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 8px}
+.field.mini{font-size:12px} .field.mini input{padding:8px 4px;font-size:14px}
+.check{display:block;margin:8px 0;font-weight:600}
+.check input[type=checkbox]{width:auto;margin-left:6px;vertical-align:middle}
+.check input[type=time]{width:auto;padding:4px 6px;display:inline-block}
 
-  .snatch-card{
-    background:#FDF6EA;
-    border:1.5px dashed var(--gold);
-    border-radius:16px;
-    padding:14px;
-    margin-bottom:12px;
-  }
-  .money-big{
-    font-family:'Rubik',sans-serif;
-    font-weight:800;
-    font-size:30px;
-    color:var(--gold-dark);
-  }
-  a.linklike{color:var(--primary); font-weight:700; cursor:pointer;}
-  hr.sep{border:none; border-top:1px solid var(--line); margin:14px 0;}
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;bottom:0;right:0;left:0;z-index:30;display:flex;justify-content:center;background:#fff;border-top:1px solid var(--plum-line);padding:4px 6px calc(4px + env(safe-area-inset-bottom))}
+.tab{flex:1;max-width:120px;height:var(--tab-h);background:none;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:700;color:var(--muted);position:relative;border-radius:14px}
+.tab .ti{font-size:21px;line-height:1;filter:grayscale(.6);opacity:.7}
+.tab.on{color:var(--plum);background:var(--plum-wash)} .tab.on .ti{filter:none;opacity:1}
+.badge{position:absolute;top:6px;left:calc(50% - 26px);background:var(--coral);color:#fff;font-style:normal;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 5px}
+
+/* ---------- sheet (bottom modal) ---------- */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(46,31,42,.45)}
+.sheet.open{display:flex}
+.sheet-card{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:10px 18px calc(20px + env(safe-area-inset-bottom));animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet-card{animation:none}.btn-done{transition:none}}
+.sheet-grip{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet-grip i{width:40px;height:5px;border-radius:3px;background:var(--plum-line);margin:0 auto}
+.sheet-card h3{font-size:22px;color:var(--plum-deep);margin-bottom:4px}
+.sheet-status{display:inline-block;margin:6px 0;padding:4px 12px;border-radius:999px;font-weight:700;background:var(--plum-wash)}
+.sheet-status.m-approved{background:var(--sage-wash);color:#3E6354} .sheet-status.m-waiting{background:var(--gold-wash);color:#8A5D12} .sheet-status.m-fix,.sheet-status.m-missed{background:var(--coral-wash);color:#A2412B} .sheet-status.m-snatch,.sheet-status.m-lost{background:var(--sky-wash);color:#2F6680}
+.timeline{margin:6px 0 12px;padding-right:18px;color:var(--muted);font-size:14px}
+.sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.sheet-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet-actions .btn{flex:1}
+.proof{width:100%;border-radius:var(--r);margin-top:8px}
+
+/* ---------- login ---------- */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px;background:var(--plum);color:#fff;text-align:center}
+.login-mark svg{width:84px;height:84px}
+.login-title{font-size:40px;margin-top:6px}
+.login-sub{margin:4px 0 28px;opacity:.8}
+.login-form{width:100%;max-width:340px;text-align:right}
+.login-form label{display:block;font-weight:700;font-size:14px;margin-bottom:12px;opacity:.95}
+.login-form input{margin-top:4px;border:none}
+.login-err{min-height:22px;margin:0 0 8px;color:#FFD7CC;font-weight:600}
+
+/* ---------- misc ---------- */
+.empty{text-align:center;padding:30px 16px;color:var(--muted)} .empty span{font-size:40px;display:block}
+.empty.small{padding:14px}
+.loading{min-height:80vh;display:grid;place-content:center;text-align:center;color:var(--muted);gap:8px}
+.trophy-spin{font-size:44px}
+.toast{position:fixed;z-index:60;left:16px;right:16px;bottom:calc(var(--tab-h) + 20px + env(safe-area-inset-bottom));margin:0 auto;max-width:520px;background:var(--plum-deep);color:#fff;border-radius:14px;padding:12px 16px;font-weight:600;transform:translateY(20px);opacity:0;pointer-events:none;transition:all .2s}
+.toast.show{transform:none;opacity:1} .toast.err{background:#A2412B} .toast.warn{background:#8A5D12} .toast.ok{background:#3E6354}
+.busy-veil{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(255,255,255,.55)}
+body.busy .busy-veil{display:grid}
+.busy-veil div{background:#fff;border-radius:14px;padding:12px 18px;font-weight:700;color:var(--plum);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+select{appearance:auto;max-width:190px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal-box" id="modalBox"></div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)App.closeSheet()">
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-grip"><i></i><button class="x" onclick="App.closeSheet()" aria-label="סגירה">✕</button></div>
+    <div id="sheetBody"></div>
+  </div>
 </div>
-<input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoSelected(this)">
-<div id="debugBanner" style="display:none; position:fixed; bottom:0; right:0; left:0; z-index:999; background:#5c1a1a; color:#fff; font-family:monospace; font-size:12px; padding:10px; max-height:40vh; overflow-y:auto; direction:ltr; text-align:left; white-space:pre-wrap;"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="busy-veil"><div id="busyText">שומר…</div></div>
+<!-- no "capture" attribute: lets every phone offer both camera and gallery -->
+<input type="file" id="photoInput" accept="image/*" hidden onchange="App.onPhoto(this)">
+<input type="file" id="importInput" accept="application/json" hidden onchange="App.onImport(this)">
 
-<!-- ============ FIREBASE SETUP ============
-     1. Create a free project at https://console.firebase.google.com
-     2. Enable "Firestore Database" (Build > Firestore Database > Create database > test mode)
-     3. Register a Web App (Project Overview > "</>" icon) and copy the config object it gives you
-     4. Paste that config object below, replacing the placeholder
--->
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyBQ5qQkFBIWHccGTQP8tvd1_d7tqdOJSMw",
-    authDomain: "aluf-haalufim.firebaseapp.com",
-    projectId: "aluf-haalufim",
-    storageBucket: "aluf-haalufim.firebasestorage.app",
-    messagingSenderId: "979436257195",
-    appId: "1:979436257195:web:4180b1982ce888b1c79cee"
-  };
-
-  let db = null;
-  try {
-    const app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-  } catch (e) {
-    console.error('Firebase init failed - did you paste your config?', e);
-    const b = document.getElementById('debugBanner');
-    b.style.display = 'block';
-    b.textContent = 'FIREBASE INIT ERROR: ' + (e && e.message ? e.message : e);
-  }
-
-  window.__firebaseReady = !!db;
-  window.__firebaseLoadState = async function () {
-    if (!db) return null;
-    try {
-      const snap = await getDoc(doc(db, 'family', 'state'));
-      return snap.exists() ? snap.data().json : null;
-    } catch (e) {
-      const b = document.getElementById('debugBanner');
-      b.style.display = 'block';
-      b.textContent = 'FIREBASE READ ERROR: ' + (e && e.message ? e.message : e);
-      throw e;
-    }
-  };
-  window.__firebaseSaveState = async function (stateJson) {
-    if (!db) return;
-    try {
-      await setDoc(doc(db, 'family', 'state'), { json: stateJson, updatedAt: Date.now() });
-    } catch (e) {
-      const b = document.getElementById('debugBanner');
-      b.style.display = 'block';
-      b.textContent = 'FIREBASE WRITE ERROR: ' + (e && e.message ? e.message : e);
-      throw e;
-    }
-  };
-  // Photos are stored as SEPARATE documents inside the same 'family' collection,
-  // so they are covered by the existing security rule and never bloat the main state doc.
-  // They are deleted as soon as the parent approves or rejects.
-  window.__firebaseSavePhoto = async function (photoId, dataUrl) {
-    if (!db) return;
-    await setDoc(doc(db, 'family', photoId), { img: dataUrl, at: Date.now() });
-  };
-  window.__firebaseLoadPhoto = async function (photoId) {
-    if (!db) return null;
-    const snap = await getDoc(doc(db, 'family', photoId));
-    return snap.exists() ? snap.data().img : null;
-  };
-  window.__firebaseDeletePhoto = async function (photoId) {
-    if (!db) return;
-    try { await deleteDoc(doc(db, 'family', photoId)); } catch (e) {}
-  };
-  window.__firebaseSubscribe = function (onData) {
-    if (!db) return;
-    onSnapshot(doc(db, 'family', 'state'), (snap) => {
-      onData(snap.exists() ? snap.data().json : null);
-    }, (err) => {
-      const b = document.getElementById('debugBanner');
-      b.style.display = 'block';
-      b.textContent = 'FIREBASE SYNC ERROR: ' + (err && err.message ? err.message : err);
-    });
-  };
-</script>
-
-<script>
-/* ============ UTILITIES ============ */
-const uid = () => 'id_' + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
-const nowIso = () => new Date().toISOString();
-const fmtDate = (iso) => { const d=new Date(iso); return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit',year:'numeric'}); };
-const fmtDateTime = (iso) => { const d=new Date(iso); return d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'}) + ' ' + d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}); };
-
-const DAYS = [
-  {key:'sat', label:'מוצ״ש'},
-  {key:'sun', label:'ראשון'},
-  {key:'mon', label:'שני'},
-  {key:'tue', label:'שלישי'},
-  {key:'wed', label:'רביעי'},
-  {key:'thu', label:'חמישי'},
-  {key:'fri', label:'שישי'},
-];
-const AVATARS = ['😊','🦁','🐻','🐼','🐨','🦊','🐯','🐰','🐶','🐱','🦄','🐸','🐵','🐷','🐹','⭐'];
-
-// IMPORTANT: all week keys are built from LOCAL date parts.
-// Using toISOString() here caused a timezone shift (Israel is UTC+2/+3),
-// which made week navigation jump 14 days and skip weeks entirely.
-function dateKeyLocal(d){
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,'0');
-  const dd = String(d.getDate()).padStart(2,'0');
-  return `${y}-${m}-${dd}`;
-}
-function parseDateKey(key){
-  const [y,m,d] = key.split('-').map(Number);
-  return new Date(y, m-1, d, 0, 0, 0, 0); // local midnight
-}
-function getWeekStart(d){
-  const day = d.getDay(); // Sun=0..Sat=6
-  const diff = (day - 6 + 7) % 7;
-  const ws = new Date(d);
-  ws.setHours(0,0,0,0);
-  ws.setDate(ws.getDate() - diff);
-  return ws;
-}
-function weekKeyFor(d){
-  return dateKeyLocal(getWeekStart(d));
-}
-function todayDayKey(){
-  const day = new Date().getDay();
-  const map = {6:'sat',0:'sun',1:'mon',2:'tue',3:'wed',4:'thu',5:'fri'};
-  return map[day];
-}
-function currentWeekKey(){ return weekKeyFor(new Date()); }
-function prevWeekKey(weekKey){
-  const d = parseDateKey(weekKey);
-  d.setDate(d.getDate()-7);
-  return weekKeyFor(d);
-}
-
-/* ============ DEFAULT STATE ============ */
-function defaultState(){
-  const taskIds = [uid(),uid(),uid(),uid(),uid(),uid()];
-  return {
-    parentAuth: { username:'הורה', password:'1234' },
-    kids: [],
-    tasks: [
-      {id:taskIds[0], name:'שירותי אורחים למטה', desc:'ניקוי האסלה, הכיור והרצפה, מילוי נייר טואלט וסבון', order:1, allowedKidIds:null},
-      {id:taskIds[1], name:'כביסות – כיבוס, ייבוש ופיזור לחדרים', desc:'הפעלת מכונה, תלייה/ייבוש, קיפול ופיזור הבגדים לחדרים', order:2, allowedKidIds:null},
-      {id:taskIds[2], name:'מקלחת ילדים למעלה', desc:'ניקוי תא המקלחת, הכיור והרצפה למעלה', order:3, allowedKidIds:null, note:'לרוב מתאים רק לחלק מהילדים – אפשר להגביל בעריכת המשימה'},
-      {id:taskIds[3], name:'חלל מרכזי למעלה וניקוי מדרגות', desc:'סידור, טאטוא/שטיפה של החלל המרכזי למעלה וניקוי המדרגות', order:4, allowedKidIds:null},
-      {id:taskIds[4], name:'כיורים וכלים', desc:'שטיפת הכלים, ריקון וסידור, ניקוי הכיור והמשטח', order:5, allowedKidIds:null},
-      {id:taskIds[5], name:'חלל מרכזי למטה בסוף היום', desc:'סידור וניקוי החלל המרכזי למטה בסוף היום', order:6, allowedKidIds:null},
-    ],
-    rewardConfig: {
-      weeklyAmount:10,
-      bonusAmount:10,
-      weeksForBonus:4,
-      fixHours:24,
-      dailyDeadline:'20:00',
-    },
-    weeks: {},
-    snatchTasks: [],
-    ledger: [],
-    globalInactiveDays: {},
-  };
-}
-
-let state = null;
-let session = { role:null, kidId:null };
-let ui = { parentTab:'home', kidTab:'today', loginError:'', viewWeek:null };
-
-// The week currently being viewed/edited (defaults to current week)
-function activeWeekKey(){ return ui.viewWeek || currentWeekKey(); }
-function isViewingCurrentWeek(){ return activeWeekKey() === currentWeekKey(); }
-function goToWeek(weekKey){ ui.viewWeek = weekKey; render(); }
-function shiftViewWeek(deltaWeeks){
-  const d = parseDateKey(activeWeekKey());
-  d.setDate(d.getDate() + deltaWeeks*7);
-  ui.viewWeek = weekKeyFor(d);
-  render();
-}
-function resetToCurrentWeek(){ ui.viewWeek = null; render(); }
-
-function saveSession(){
-  try{ localStorage.setItem('aluf-session', JSON.stringify(session)); }catch(e){}
-}
-function loadSession(){
-  try{
-    const raw = localStorage.getItem('aluf-session');
-    if(raw) return JSON.parse(raw);
-  }catch(e){}
-  return {role:null, kidId:null};
-}
-function clearSession(){
-  try{ localStorage.removeItem('aluf-session'); }catch(e){}
-}
-
-function showDebug(msg){
-  const b = document.getElementById('debugBanner');
-  if(b){ b.style.display='block'; b.textContent = msg; }
-}
-
-/* ============ NOTIFICATIONS (while app/tab is open, incl. background) ============ */
-function notificationStatus(){
-  if(!('Notification' in window)) return 'unsupported';
-  return Notification.permission; // 'granted' | 'denied' | 'default'
-}
-function enableNotifications(){
-  if(!('Notification' in window)){ alert('הדפדפן הזה לא תומך בהתראות.'); return; }
-  Notification.requestPermission().then(()=>{ render(); });
-}
-function fireNotification(title, body){
-  if(notificationStatus()!=='granted') return;
-  try{ new Notification(title, {body, icon:undefined}); }catch(e){}
-}
-function countPendingForParent(st){
-  const weekKey = currentWeekKey();
-  const wk = st.weeks && st.weeks[weekKey];
-  let count = 0;
-  if(wk){
-    Object.values(wk.days||{}).forEach(days=>{
-      DAYS.forEach(d=>{ if(days[d.key] && days[d.key].status==='waiting_approval') count++; });
-    });
-  }
-  count += (st.snatchTasks||[]).filter(t=>t.status==='waiting_approval').length;
-  return count;
-}
-function checkForNotifications(oldState, newState){
-  if(!oldState || !newState) return;
-  if(notificationStatus()!=='granted') return;
-  if(!document.hidden) return; // don't nag while actively looking at the screen
-  const weekKey = currentWeekKey();
-  // New task opened for snatching -> notify everyone (kids especially)
-  if(session.role==='kid' || session.role==='parent'){
-    const countOpenSnatch = (st)=>{
-      const wk = st.weeks && st.weeks[weekKey];
-      let c = 0;
-      if(wk) Object.values(wk.days||{}).forEach(days=>DAYS.forEach(d=>{ if(days[d.key] && days[d.key].status==='open_snatch') c++; }));
-      return c;
-    };
-    if(countOpenSnatch(newState) > countOpenSnatch(oldState) && session.role==='kid'){
-      fireNotification('🏆 אלוף האלופים', 'נפתחה משימה חדשה לחטיפה! מהרו לקחת אותה ⚡');
-    }
-  }
-  if(session.role==='parent'){
-    const before = countPendingForParent(oldState);
-    const after = countPendingForParent(newState);
-    if(after > before){
-      fireNotification('🏆 אלוף האלופים', 'יש אישורים חדשים לבדוק');
-    }
-  } else if(session.role==='kid' && session.kidId){
-    const kidId = session.kidId;
-    const oldDays = oldState.weeks && oldState.weeks[weekKey] && oldState.weeks[weekKey].days && oldState.weeks[weekKey].days[kidId];
-    const newDays = newState.weeks && newState.weeks[weekKey] && newState.weeks[weekKey].days && newState.weeks[weekKey].days[kidId];
-    if(oldDays && newDays){
-      DAYS.forEach(d=>{
-        const o = oldDays[d.key], n = newDays[d.key];
-        if(o && n && o.status !== n.status){
-          if(n.status==='approved') fireNotification('🏆 אלוף האלופים', 'המשימה שלך אושרה! כל הכבוד 🎉');
-          if(n.status==='needs_fix') fireNotification('🏆 אלוף האלופים', 'נדרש תיקון למשימה שלך: ' + (n.note||''));
-        }
-      });
-    }
-  }
-}
-
-/* ============ STORAGE (Firebase Firestore, real-time) ============ */
-async function loadState(){
-  try{
-    const json = await window.__firebaseLoadState();
-    if(json) return JSON.parse(json);
-  }catch(e){ showDebug('LOAD ERROR: ' + (e && e.message ? e.message : e)); }
-  return null;
-}
-async function saveState(){
-  try{
-    await window.__firebaseSaveState(JSON.stringify(state));
-  }catch(e){ showDebug('SAVE ERROR: ' + (e && e.message ? e.message : e)); }
-}
-async function persistAndRender(){
-  await saveState();
-  render();
-}
-
-/* ============ DATA HELPERS ============ */
-function getKid(id){ return state.kids.find(k=>k.id===id); }
-function getTask(id){ return state.tasks.find(t=>t.id===id); }
-function sortedTasks(){ return [...state.tasks].sort((a,b)=>a.order-b.order); }
-function isKidAllowedForTask(kidId, task){
-  return !task.allowedKidIds || task.allowedKidIds.includes(kidId);
-}
-function ensureWeek(weekKey){
-  if(!state.weeks[weekKey]) state.weeks[weekKey] = { assignments:{}, days:{}, awarded:{} };
-  return state.weeks[weekKey];
-}
-function ensureKidDays(weekKey, kidId){
-  const wk = ensureWeek(weekKey);
-  if(!wk.days[kidId]){
-    wk.days[kidId] = {};
-    DAYS.forEach(d=>{ wk.days[kidId][d.key] = {status:'pending', note:'', fixDeadline:null, snatchedBy:null}; });
-  }
-  return wk.days[kidId];
-}
-function isDayGloballyInactive(weekKey, dayKey){
-  return !!(state.globalInactiveDays && state.globalInactiveDays[weekKey] && state.globalInactiveDays[weekKey][dayKey]);
-}
-function isDayInactiveForKid(weekKey, kidId, dayKey){
-  if(isDayGloballyInactive(weekKey, dayKey)) return true;
-  const wk = state.weeks[weekKey];
-  const day = wk && wk.days[kidId] && wk.days[kidId][dayKey];
-  return !!(day && day.status==='inactive');
-}
-function isDayFulfilled(day){ return day.status==='approved' || day.status==='inactive'; }
-function isDayFulfilledCtx(weekKey, kidId, dayKey, day){
-  if(isDayGloballyInactive(weekKey, dayKey)) return true;
-  return day.status==='approved' || day.status==='inactive';
-}
-// End of the week a given weekKey belongs to (Friday 23:59:59 local)
-function weekEndTimestamp(weekKey){
-  const d = parseDateKey(weekKey);
-  d.setDate(d.getDate()+6);
-  d.setHours(23,59,59,999);
-  return d.getTime();
-}
-function isOpenForSnatch(day){
-  // A snatch offer expires at its deadline so it doesn't linger forever.
-  if(day.snatchDeadline && Date.now() > day.snatchDeadline) return false;
-  return (day.status==='needs_fix' && day.fixDeadline && Date.now() > day.fixDeadline && !day.snatchedBy)
-      || (day.status==='open_snatch' && !day.snatchedBy);
-}
-function getEffectiveDotState(day, isToday, weekKey, kidId, dayKey){
-  if(weekKey && isDayGloballyInactive(weekKey, dayKey)) return 'inactive';
-  if(day.status==='inactive') return 'inactive';
-  if(isOpenForSnatch(day)) return 'opensnatch';
-  if(day.status==='approved') return 'approved';
-  if(day.status==='needs_fix') return 'needsfix';
-  if(day.status==='waiting_approval') return 'waiting';
-  return 'pending';
-}
-function kidLedger(kidId){ return state.ledger.filter(l=>l.kidId===kidId); }
-
-/* ---- Live earnings computation (prorated per active day) ---- */
-function activeDaysCountForWeek(weekKey, kidId){
-  const wk = state.weeks[weekKey];
-  if(!wk) return 0;
-  const days = wk.days[kidId];
-  if(!days) return 0;
-  let count = 0;
-  DAYS.forEach(d=>{
-    // A day counts toward the prorated denominator if it's NOT inactive (globally or per-kid)
-    if(!isDayInactiveForKid(weekKey, kidId, d.key)) count++;
-  });
-  return count;
-}
-// Per-day value for a given week for a given kid = weeklyAmount / active days
-function perDayValue(weekKey, kidId){
-  const active = activeDaysCountForWeek(weekKey, kidId);
-  if(active<=0) return 0;
-  return state.rewardConfig.weeklyAmount / active;
-}
-// Compute what a kid earned in a given week (approved own days, prorated) + snatched days from others
-function weekEarningsForKid(weekKey, kidId){
-  const wk = state.weeks[weekKey];
-  if(!wk) return 0;
-  let total = 0;
-  // 1. Own assigned days that were approved
-  const myDays = wk.days[kidId];
-  if(myDays){
-    const val = perDayValue(weekKey, kidId);
-    DAYS.forEach(d=>{
-      if(isDayInactiveForKid(weekKey, kidId, d.key)) return; // inactive: no money, but doesn't hurt
-      const day = myDays[d.key];
-      if(day.status==='approved' && !day.snatchedBy) total += val;
-    });
-  }
-  // 2. Days on OTHER kids' rows that THIS kid snatched and got approved
-  Object.keys(wk.days).forEach(ownerId=>{
-    if(ownerId===kidId) return;
-    const ownerVal = perDayValue(weekKey, ownerId);
-    const ownerDays = wk.days[ownerId];
-    DAYS.forEach(d=>{
-      if(isDayInactiveForKid(weekKey, ownerId, d.key)) return;
-      const day = ownerDays[d.key];
-      if(day.status==='approved' && day.snatchedBy===kidId) total += ownerVal;
-    });
-  });
-  return Math.round(total*100)/100;
-}
-// Did the kid fully complete all their active days this week (for monthly bonus + streak)?
-function isWeekFullForKid(weekKey, kidId){
-  const wk = state.weeks[weekKey];
-  if(!wk || !wk.assignments[kidId]) return false;
-  const days = wk.days[kidId];
-  if(!days) return false;
-  let activeExists = false;
-  const allActiveApproved = DAYS.every(d=>{
-    if(isDayInactiveForKid(weekKey, kidId, d.key)) return true; // inactive doesn't block
-    activeExists = true;
-    const day = days[d.key];
-    // approved by kid, OR snatched away & approved (still counts week as "handled")
-    return day.status==='approved';
-  });
-  return activeExists && allActiveApproved;
-}
-function allWeekKeysSorted(){
-  return Object.keys(state.weeks).sort();
-}
-// Count full weeks a kid has completed up to & including a given week (chronological)
-function fullWeeksCountUpTo(weekKey, kidId){
-  const keys = allWeekKeysSorted().filter(k=>k<=weekKey);
-  let count = 0;
-  keys.forEach(k=>{ if(isWeekFullForKid(k, kidId)) count++; });
-  return count;
-}
-// Monthly bonus earned for a specific week = if completing it hits a multiple of weeksForBonus
-function bonusForWeek(weekKey, kidId){
-  if(!isWeekFullForKid(weekKey, kidId)) return 0;
-  const countUpTo = fullWeeksCountUpTo(weekKey, kidId);
-  if(countUpTo>0 && countUpTo % state.rewardConfig.weeksForBonus === 0){
-    return state.rewardConfig.bonusAmount;
-  }
-  return 0;
-}
-// Total computed earnings (weekly prorated + bonuses) across all weeks
-function kidComputedEarnings(kidId){
-  let total = 0;
-  allWeekKeysSorted().forEach(wk=>{
-    total += weekEarningsForKid(wk, kidId);
-    total += bonusForWeek(wk, kidId);
-  });
-  return Math.round(total*100)/100;
-}
-// One-off snatch TASK rewards (money) that were approved
-function kidSnatchTaskEarnings(kidId){
-  return state.snatchTasks
-    .filter(t=>t.status==='approved' && t.claimedBy===kidId && t.currency==='money')
-    .reduce((s,t)=>s+(t.reward||0),0);
-}
-function kidSnatchTaskPoints(kidId){
-  return state.snatchTasks
-    .filter(t=>t.status==='approved' && t.claimedBy===kidId && t.currency==='points')
-    .reduce((s,t)=>s+(t.reward||0),0);
-}
-function kidTotalPaid(kidId){
-  return kidLedger(kidId).filter(l=>l.type==='payment').reduce((s,l)=>s+Math.abs(l.amount),0);
-}
-function kidManualAdjustments(kidId){
-  return kidLedger(kidId).filter(l=>l.type==='manual').reduce((s,l)=>s+l.amount,0);
-}
-function kidBalance(kidId){
-  const earned = kidComputedEarnings(kidId) + kidSnatchTaskEarnings(kidId) + kidManualAdjustments(kidId);
-  const paid = kidTotalPaid(kidId);
-  return Math.round((earned - paid)*100)/100;
-}
-function kidPoints(kidId){
-  return kidSnatchTaskPoints(kidId);
-}
-function kidWeeklyCompletionsThisMonth(kidId){
-  const now = new Date();
-  return allWeekKeysSorted().filter(wk=>{
-    if(!isWeekFullForKid(wk, kidId)) return false;
-    const d = parseDateKey(wk);
-    return d.getMonth()===now.getMonth() && d.getFullYear()===now.getFullYear();
-  }).length;
-}
-function kidStreak(kidId){
-  // consecutive full weeks ending at the most recent week
-  const keys = allWeekKeysSorted();
-  let streak = 0;
-  for(let i=keys.length-1;i>=0;i--){
-    if(isWeekFullForKid(keys[i], kidId)) streak++;
-    else break;
-  }
-  return streak;
-}
-function addLedger(kidId, type, amount, currency, label){
-  state.ledger.push({id:uid(), kidId, type, amount, currency, label, date: nowIso()});
-}
-
-/* ============ ACTIONS: AUTH ============ */
-function doLogin(){
-  const u = document.getElementById('loginUser').value.trim();
-  const p = document.getElementById('loginPass').value;
-  if(u===state.parentAuth.username && p===state.parentAuth.password){
-    session = {role:'parent', kidId:null};
-    saveSession();
-    ui.parentTab='home';
-    render();
-    return;
-  }
-  const kid = state.kids.find(k=>k.username===u && k.password===p);
-  if(kid){
-    session = {role:'kid', kidId:kid.id};
-    saveSession();
-    ui.kidTab='today';
-    render();
-    return;
-  }
-  ui.loginError = 'שם משתמש או סיסמה שגויים';
-  render();
-}
-function logout(){ session={role:null,kidId:null}; clearSession(); render(); }
-
-/* ============ ACTIONS: KIDS ============ */
-function openKidForm(kidId){
-  const kid = kidId ? getKid(kidId) : null;
-  const avatarsHtml = AVATARS.map(a=>`<span class="perm-pill ${kid&&kid.avatar===a?'on':''}" onclick="pickAvatar('${a}')" data-avatar="${a}" style="font-size:18px;">${a}</span>`).join('');
-  openModal(`
-    <h3>${kid?'עריכת ילד/ה':'הוספת ילד/ה חדש/ה'}</h3>
-    <div class="field"><label class="field-label">שם</label><input class="input" id="kidName" value="${kid?kid.name:''}"></div>
-    <div class="field"><label class="field-label">שם משתמש</label><input class="input" id="kidUser" value="${kid?kid.username:''}"></div>
-    <div class="field"><label class="field-label">סיסמה</label><input class="input" id="kidPass" value="${kid?kid.password:''}"></div>
-    <div class="field"><label class="field-label">אווטאר</label><div class="task-perm-list" id="avatarPicker">${avatarsHtml}</div></div>
-    <input type="hidden" id="chosenAvatar" value="${kid?kid.avatar:AVATARS[0]}">
-    <div class="row" style="margin-top:16px;">
-      <button class="btn btn-primary btn-block" onclick="saveKid(${kid?`'${kid.id}'`:'null'})">שמירה</button>
-    </div>
-    ${kid?`<button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="deleteKid('${kid.id}')">מחיקת ילד/ה</button>`:''}
-  `);
-}
-function pickAvatar(a){
-  document.getElementById('chosenAvatar').value = a;
-  document.querySelectorAll('#avatarPicker .perm-pill').forEach(el=>{
-    el.classList.toggle('on', el.dataset.avatar===a);
-  });
-}
-function saveKid(kidId){
-  const name = document.getElementById('kidName').value.trim();
-  const username = document.getElementById('kidUser').value.trim();
-  const password = document.getElementById('kidPass').value;
-  const avatar = document.getElementById('chosenAvatar').value;
-  if(!name || !username || !password){ alert('נא למלא שם, שם משתמש וסיסמה'); return; }
-  if(kidId){
-    const kid = getKid(kidId);
-    Object.assign(kid, {name, username, password, avatar});
-  } else {
-    state.kids.push({id:uid(), name, username, password, avatar, totalWeeklyCompletions:0, streak:0});
-  }
-  closeModal();
-  persistAndRender();
-}
-function deleteKid(kidId){
-  if(!confirm('למחוק את הילד/ה? הפעולה בלתי הפיכה.')) return;
-  state.kids = state.kids.filter(k=>k.id!==kidId);
-  closeModal();
-  persistAndRender();
-}
-
-/* ============ ACTIONS: TASKS ============ */
-function openTaskForm(taskId){
-  const task = taskId ? getTask(taskId) : null;
-  const permsHtml = state.kids.map(k=>{
-    const on = task ? isKidAllowedForTask(k.id, task) : true;
-    return `<span class="perm-pill ${on?'on':''}" data-kid="${k.id}" onclick="toggleTaskPermPill(this)">${k.avatar||''} ${k.name}</span>`;
-  }).join('') || '<span class="muted">אין עדיין ילדים במערכת</span>';
-  openModal(`
-    <h3>${task?'עריכת משימה':'משימה חדשה'}</h3>
-    <div class="field"><label class="field-label">שם המשימה</label><input class="input" id="taskName" value="${task?task.name:''}"></div>
-    <div class="field"><label class="field-label">תיאור קצר (מה כוללת המשימה)</label><textarea class="input" id="taskDesc" rows="2" placeholder="למשל: שטיפת הכלים, ריקון וסידור, ניקוי הכיור">${task&&task.desc?task.desc:''}</textarea></div>
-    <div class="field">
-      <label class="field-label">מי יכול/ה לבצע (ריק = כולם)</label>
-      <div class="task-perm-list" id="taskPerms">${permsHtml}</div>
-    </div>
-    <div class="row" style="margin-top:16px;">
-      <button class="btn btn-primary btn-block" onclick="saveTask(${task?`'${task.id}'`:'null'})">שמירה</button>
-    </div>
-    ${task?`<button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="deleteTask('${task.id}')">מחיקת משימה</button>`:''}
-  `);
-}
-function toggleTaskPermPill(el){ el.classList.toggle('on'); }
-function saveTask(taskId){
-  const name = document.getElementById('taskName').value.trim();
-  if(!name){ alert('נא להזין שם משימה'); return; }
-  const desc = document.getElementById('taskDesc').value.trim();
-  const onPills = [...document.querySelectorAll('#taskPerms .perm-pill.on')].map(p=>p.dataset.kid);
-  const allowedKidIds = (onPills.length===state.kids.length || onPills.length===0) ? null : onPills;
-  if(taskId){
-    const t = getTask(taskId);
-    t.name = name; t.desc = desc; t.allowedKidIds = allowedKidIds;
-  } else {
-    const maxOrder = state.tasks.length ? Math.max(...state.tasks.map(t=>t.order)) : 0;
-    state.tasks.push({id:uid(), name, desc, order:maxOrder+1, allowedKidIds});
-  }
-  closeModal();
-  persistAndRender();
-}
-function deleteTask(taskId){
-  if(!confirm('למחוק את המשימה?')) return;
-  state.tasks = state.tasks.filter(t=>t.id!==taskId);
-  closeModal();
-  persistAndRender();
-}
-function moveTask(taskId, dir){
-  const list = sortedTasks();
-  const idx = list.findIndex(t=>t.id===taskId);
-  const swapIdx = idx+dir;
-  if(swapIdx<0 || swapIdx>=list.length) return;
-  const a = list[idx], b = list[swapIdx];
-  const tmp = a.order; a.order = b.order; b.order = tmp;
-  persistAndRender();
-}
-
-/* ============ ACTIONS: WEEK ASSIGNMENT ============ */
-function assignKidTask(kidId, taskId){
-  const wkKey = activeWeekKey();
-  const wk = ensureWeek(wkKey);
-  if(taskId){ wk.assignments[kidId] = taskId; ensureKidDays(wkKey, kidId); }
-  else { delete wk.assignments[kidId]; }
-  persistAndRender();
-}
-function copyPreviousWeek(){
-  const cur = activeWeekKey();
-  const prev = prevWeekKey(cur);
-  const prevWk = state.weeks[prev];
-  if(!prevWk){ alert('אין נתונים לשבוע הקודם'); return; }
-  const wk = ensureWeek(cur);
-  Object.entries(prevWk.assignments).forEach(([kidId, taskId])=>{
-    wk.assignments[kidId] = taskId;
-    ensureKidDays(cur, kidId);
-  });
-  persistAndRender();
-}
-// Fair rotation: a kid gets a task again only after all eligible kids have done it.
-// We look at history across all past weeks to count how many times each kid did each task.
-function taskHistoryCount(kidId, taskId){
-  let count = 0;
-  Object.values(state.weeks).forEach(wk=>{
-    if(wk.assignments && wk.assignments[kidId]===taskId) count++;
-  });
-  return count;
-}
-function autoRotateWeek(){
-  const cur = activeWeekKey();
-  const wk = ensureWeek(cur);
-  const tasks = sortedTasks();
-  const usedKids = new Set();
-  // For each task, pick the eligible kid who has done THIS task the fewest times historically
-  // (excluding the current week we're assigning), breaking ties by who's done fewest tasks overall.
-  tasks.forEach(task=>{
-    const eligible = state.kids.filter(k=>!usedKids.has(k.id) && isKidAllowedForTask(k.id, task));
-    if(eligible.length===0) return;
-    eligible.sort((a,b)=>{
-      const ca = taskHistoryCount(a.id, task.id);
-      const cb = taskHistoryCount(b.id, task.id);
-      if(ca!==cb) return ca-cb;
-      // tie-break: fewer total assignments overall, then random
-      const ta = tasks.reduce((s,t)=>s+taskHistoryCount(a.id,t.id),0);
-      const tb = tasks.reduce((s,t)=>s+taskHistoryCount(b.id,t.id),0);
-      if(ta!==tb) return ta-tb;
-      return Math.random()-0.5;
-    });
-    const chosen = eligible[0];
-    wk.assignments[chosen.id] = task.id;
-    usedKids.add(chosen.id);
-    ensureKidDays(cur, chosen.id);
-  });
-  persistAndRender();
-}
-
-/* ============ PHOTOS (temporary proof, deleted on approve/reject) ============ */
-function photoId(weekKey, ownerKidId, dayKey){
-  return 'photo_' + ownerKidId + '_' + weekKey + '_' + dayKey;
-}
-async function clearDayPhoto(weekKey, ownerKidId, dayKey){
-  const wk = state.weeks[weekKey];
-  const day = wk && wk.days[ownerKidId] && wk.days[ownerKidId][dayKey];
-  if(day && day.hasPhoto){
-    day.hasPhoto = false;
-    try{ await window.__firebaseDeletePhoto(photoId(weekKey, ownerKidId, dayKey)); }catch(e){}
-  }
-}
-// Shrink the image a lot before upload - we only need it as quick proof.
-function compressImage(file, maxSize, quality){
-  return new Promise((resolve, reject)=>{
-    const reader = new FileReader();
-    reader.onload = (e)=>{
-      const img = new Image();
-      img.onload = ()=>{
-        let {width, height} = img;
-        if(width > height && width > maxSize){ height = height*maxSize/width; width = maxSize; }
-        else if(height > maxSize){ width = width*maxSize/height; height = maxSize; }
-        const canvas = document.createElement('canvas');
-        canvas.width = width; canvas.height = height;
-        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-function triggerPhotoPicker(ownerKidId, dayKey){
-  const input = document.getElementById('photoInput');
-  input.dataset.owner = ownerKidId;
-  input.dataset.day = dayKey;
-  input.click();
-}
-async function handlePhotoSelected(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-  const ownerKidId = input.dataset.owner;
-  const dayKey = input.dataset.day;
-  input.value = '';
-  const weekKey = activeWeekKey();
-  try{
-    const dataUrl = await compressImage(file, 700, 0.55);
-    if(dataUrl.length > 900000){
-      alert('התמונה גדולה מדי. נסו לצלם שוב.');
-      return;
-    }
-    await window.__firebaseSavePhoto(photoId(weekKey, ownerKidId, dayKey), dataUrl);
-    const wk = ensureWeek(weekKey);
-    ensureKidDays(weekKey, ownerKidId);
-    const day = wk.days[ownerKidId][dayKey];
-    day.hasPhoto = true;
-    day.status = 'waiting_approval';
-    await persistAndRender();
-  }catch(e){
-    alert('לא הצלחתי להעלות את התמונה. נסו שוב.');
-  }
-}
-async function viewDayPhoto(ownerKidId, dayKey){
-  const weekKey = activeWeekKey();
-  openModal(`<h3>תמונת ביצוע</h3><p class="muted">טוען...</p>`);
-  try{
-    const img = await window.__firebaseLoadPhoto(photoId(weekKey, ownerKidId, dayKey));
-    if(!img){ openModal(`<h3>תמונת ביצוע</h3><p class="muted">התמונה אינה זמינה יותר.</p>`); return; }
-    openModal(`<h3>תמונת ביצוע</h3><img src="${img}" style="width:100%; border-radius:12px;">`);
-  }catch(e){
-    openModal(`<h3>תמונת ביצוע</h3><p class="muted">שגיאה בטעינת התמונה.</p>`);
-  }
-}
-
-/* ============ ACTIONS: APPROVALS ============ */
-function markDayDone(ownerKidId, dayKey){
-  const wk = ensureWeek(activeWeekKey());
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'waiting_approval';
-  persistAndRender();
-}
-function approveDay(ownerKidId, dayKey){
-  const weekKey = activeWeekKey();
-  const wk = ensureWeek(weekKey);
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'approved';
-  day.snatchDeadline = null;
-  clearDayPhoto(weekKey, ownerKidId, dayKey); // photo no longer needed
-  // Earnings (including snatched-day credit) are computed live — no ledger writes needed.
-  persistAndRender();
-}
-// Parent marks a task as done on the kid's behalf (works for past weeks too)
-function parentMarkDone(ownerKidId, dayKey){
-  const weekKey = activeWeekKey();
-  const wk = ensureWeek(weekKey);
-  ensureKidDays(weekKey, ownerKidId);
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'approved';
-  day.note = '';
-  day.fixDeadline = null;
-  day.snatchDeadline = null;
-  clearDayPhoto(weekKey, ownerKidId, dayKey);
-  persistAndRender();
-}
-function openRejectModal(ownerKidId, dayKey){
-  openModal(`
-    <h3>דחיית ביצוע</h3>
-    <div class="field"><label class="field-label">מה נדרש לתקן?</label><textarea class="input" id="rejectNote" rows="3" placeholder="למשל: נשארו כלים בכיור"></textarea></div>
-    <div class="field"><label class="field-label">זמן לתיקון (שעות)</label><input class="input" type="number" id="rejectHours" value="${state.rewardConfig.fixHours}"></div>
-    <button class="btn btn-coral btn-block" onclick="confirmReject('${ownerKidId}','${dayKey}')">שליחה לתיקון</button>
-  `);
-}
-function confirmReject(ownerKidId, dayKey){
-  const note = document.getElementById('rejectNote').value.trim();
-  const hours = parseFloat(document.getElementById('rejectHours').value) || state.rewardConfig.fixHours;
-  const wk = ensureWeek(activeWeekKey());
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'needs_fix';
-  day.note = note;
-  day.fixDeadline = Date.now() + hours*3600*1000;
-  day.snatchedBy = null;
-  clearDayPhoto(activeWeekKey(), ownerKidId, dayKey); // photo discarded on rejection
-  closeModal();
-  persistAndRender();
-}
-function claimDaySnatch(ownerKidId, dayKey){
-  const wk = ensureWeek(activeWeekKey());
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'pending';
-  day.snatchedBy = session.kidId;
-  day.fixDeadline = null;
-  day.snatchDeadline = null;
-  persistAndRender();
-}
-function transferDayToSnatch(ownerKidId, dayKey){
-  const kid = getKid(ownerKidId);
-  const dayLabel = DAYS.find(d=>d.key===dayKey).label;
-  if(!confirm(`להעביר את משימת ${dayLabel} של ${kid.name} למשימות לחטיפה?\nהילד יישאר במצב דחייה ליום זה ולא יקבל עליו כסף אלא אם ילד אחר יחטוף ויבצע.`)) return;
-  const wkKey = activeWeekKey();
-  const wk = ensureWeek(wkKey);
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'open_snatch';
-  day.snatchedBy = null;
-  day.fixDeadline = null;
-  day.snatchDeadline = weekEndTimestamp(wkKey); // offer expires at end of that week
-  persistAndRender();
-}
-function toggleDayInactiveForKid(ownerKidId, dayKey){
-  const wkKey = activeWeekKey();
-  const wk = ensureWeek(wkKey);
-  ensureKidDays(wkKey, ownerKidId);
-  const day = wk.days[ownerKidId][dayKey];
-  if(day.status==='inactive'){
-    day.status = 'pending';
-  } else {
-    day.status = 'inactive';
-    day.snatchedBy = null;
-    day.fixDeadline = null;
-  }
-  persistAndRender();
-}
-function toggleGlobalInactiveDay(dayKey){
-  const weekKey = activeWeekKey();
-  if(!state.globalInactiveDays) state.globalInactiveDays = {};
-  if(!state.globalInactiveDays[weekKey]) state.globalInactiveDays[weekKey] = {};
-  state.globalInactiveDays[weekKey][dayKey] = !state.globalInactiveDays[weekKey][dayKey];
-  persistAndRender();
-}
-function resetApprovedDay(ownerKidId, dayKey){
-  const kid = getKid(ownerKidId);
-  const dayLabel = DAYS.find(d=>d.key===dayKey).label;
-  if(!confirm(`לאפס את הסימון של ${dayLabel} אצל ${kid.name}? המשימה תחזור למצב "ממתין לביצוע".`)) return;
-  const weekKey = activeWeekKey();
-  const wk = ensureWeek(weekKey);
-  const day = wk.days[ownerKidId][dayKey];
-  day.status = 'pending';
-  day.note = '';
-  day.fixDeadline = null;
-  day.snatchDeadline = null;
-  day.snatchedBy = null;
-  clearDayPhoto(weekKey, ownerKidId, dayKey);
-  // Earnings recompute automatically.
-  persistAndRender();
-}
-
-/* ============ ACTIONS: SNATCH TASKS (one-off) ============ */
-function openSnatchTaskForm(taskId){
-  const t = taskId ? state.snatchTasks.find(s=>s.id===taskId) : null;
-  const kidOptions = `<option value="">פתוח לכולם</option>` + state.kids.map(k=>`<option value="${k.id}" ${t&&t.restrictedTo===k.id?'selected':''}>${k.name}</option>`).join('');
-  const defaultExpiry = new Date(Date.now()+24*3600*1000).toISOString().slice(0,16);
-  openModal(`
-    <h3>${t?'עריכת משימת חטיפה':'משימת חטיפה חדשה'}</h3>
-    <div class="field"><label class="field-label">כותרת</label><input class="input" id="snTitle" value="${t?t.title:''}"></div>
-    <div class="field"><label class="field-label">תיאור</label><textarea class="input" id="snDesc" rows="2">${t?t.desc:''}</textarea></div>
-    <div class="row">
-      <div class="field" style="flex:1;"><label class="field-label">תגמול</label><input class="input" type="number" id="snReward" value="${t?t.reward:10}"></div>
-      <div class="field" style="flex:1;"><label class="field-label">סוג</label>
-        <select id="snCurrency">
-          <option value="money" ${!t||t.currency==='money'?'selected':''}>ש״ח</option>
-          <option value="points" ${t&&t.currency==='points'?'selected':''}>נקודות</option>
-        </select>
-      </div>
-    </div>
-    <div class="field"><label class="field-label">תוקף עד</label><input class="input" type="datetime-local" id="snExpiry" value="${t?new Date(t.expiresAt).toISOString().slice(0,16):defaultExpiry}"></div>
-    <div class="field"><label class="field-label">מוגבל לילד/ה</label><select id="snRestrict">${kidOptions}</select></div>
-    <button class="btn btn-primary btn-block" onclick="saveSnatchTask(${t?`'${t.id}'`:'null'})">שמירה</button>
-    ${t?`<button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="deleteSnatchTask('${t.id}')">מחיקה</button>`:''}
-  `);
-}
-function saveSnatchTask(taskId){
-  const title = document.getElementById('snTitle').value.trim();
-  const desc = document.getElementById('snDesc').value.trim();
-  const reward = parseFloat(document.getElementById('snReward').value)||0;
-  const currency = document.getElementById('snCurrency').value;
-  const expiresAt = new Date(document.getElementById('snExpiry').value).getTime();
-  const restrictedTo = document.getElementById('snRestrict').value || null;
-  if(!title){ alert('נא להזין כותרת'); return; }
-  if(taskId){
-    const t = state.snatchTasks.find(s=>s.id===taskId);
-    Object.assign(t, {title, desc, reward, currency, expiresAt, restrictedTo});
-  } else {
-    state.snatchTasks.push({id:uid(), title, desc, reward, currency, expiresAt, restrictedTo, status:'open', claimedBy:null});
-  }
-  closeModal();
-  persistAndRender();
-}
-function deleteSnatchTask(taskId){
-  if(!confirm('למחוק את משימת החטיפה?')) return;
-  state.snatchTasks = state.snatchTasks.filter(s=>s.id!==taskId);
-  closeModal();
-  persistAndRender();
-}
-function claimSnatchTask(taskId){
-  const t = state.snatchTasks.find(s=>s.id===taskId);
-  t.status = 'claimed';
-  t.claimedBy = session.kidId;
-  persistAndRender();
-}
-function kidCompleteSnatchTask(taskId){
-  const t = state.snatchTasks.find(s=>s.id===taskId);
-  t.status = 'waiting_approval';
-  persistAndRender();
-}
-function approveSnatchTask(taskId){
-  const t = state.snatchTasks.find(s=>s.id===taskId);
-  t.status = 'approved';
-  // Reward is computed live from approved snatch tasks — no ledger write.
-  persistAndRender();
-}
-function rejectSnatchTask(taskId){
-  const t = state.snatchTasks.find(s=>s.id===taskId);
-  t.status = 'open';
-  t.claimedBy = null;
-  persistAndRender();
-}
-
-/* ============ ACTIONS: PAYMENTS & CONFIG ============ */
-function openPaymentModal(kidId){
-  const bal = kidBalance(kidId);
-  openModal(`
-    <h3>סימון תשלום ל${getKid(kidId).name}</h3>
-    <p class="muted">יתרה זמינה: ${bal} ₪</p>
-    <div class="field"><label class="field-label">סכום לתשלום</label><input class="input" type="number" id="payAmount" value="${bal}"></div>
-    <div class="field"><label class="field-label">הערה</label><input class="input" id="payNote" placeholder="לדוגמה: תשלום שבועי"></div>
-    <button class="btn btn-gold btn-block" onclick="recordPayment('${kidId}')">אישור תשלום</button>
-  `);
-}
-function openManualAdjustModal(kidId){
-  openModal(`
-    <h3>תוספת כסף ידנית ל${getKid(kidId).name}</h3>
-    <p class="muted">לדוגמה: יוזמה, עזרה מיוחדת, או ניכוי. סכום שלילי מפחית מהיתרה.</p>
-    <div class="field"><label class="field-label">סכום (₪)</label><input class="input" type="number" id="adjAmount" value="5"></div>
-    <div class="field"><label class="field-label">הערה / סיבה</label><input class="input" id="adjNote" placeholder="למשל: עזר לאחיו הקטן בשיעורי בית"></div>
-    <button class="btn btn-sage btn-block" onclick="recordManualAdjust('${kidId}')">הוספה</button>
-  `);
-}
-function recordManualAdjust(kidId){
-  const amount = parseFloat(document.getElementById('adjAmount').value);
-  const note = document.getElementById('adjNote').value.trim();
-  if(isNaN(amount) || amount===0){ alert('נא להזין סכום'); return; }
-  if(!note){ alert('נא להזין הערה קצרה'); return; }
-  addLedger(kidId, 'manual', amount, 'money', note);
-  closeModal();
-  persistAndRender();
-}
-function deleteLedgerEntry(entryId){
-  if(!confirm('למחוק את הרישום הזה?')) return;
-  state.ledger = state.ledger.filter(l=>l.id!==entryId);
-  persistAndRender();
-}
-function recordPayment(kidId){
-  const amount = parseFloat(document.getElementById('payAmount').value)||0;
-  const note = document.getElementById('payNote').value.trim() || 'תשלום';
-  addLedger(kidId, 'payment', -amount, 'money', note);
-  closeModal();
-  persistAndRender();
-}
-function openRewardConfigModal(){
-  const c = state.rewardConfig;
-  openModal(`
-    <h3>הגדרות תגמול</h3>
-    <div class="field"><label class="field-label">תגמול על שבוע מלא (₪)</label><input class="input" type="number" id="cfgWeekly" value="${c.weeklyAmount}"></div>
-    <div class="field"><label class="field-label">בונוס חודשי (₪)</label><input class="input" type="number" id="cfgBonus" value="${c.bonusAmount}"></div>
-    <div class="field"><label class="field-label">כמות שבועות מלאים לבונוס</label><input class="input" type="number" id="cfgWeeksForBonus" value="${c.weeksForBonus}"></div>
-    <div class="field"><label class="field-label">זמן ברירת מחדל לתיקון (שעות)</label><input class="input" type="number" id="cfgFixHours" value="${c.fixHours}"></div>
-    <div class="field"><label class="field-label">שעת יעד יומית לביצוע משימה</label><input class="input" type="time" id="cfgDailyDeadline" value="${c.dailyDeadline||'20:00'}"></div>
-    <button class="btn btn-primary btn-block" onclick="saveRewardConfig()">שמירה</button>
-    <hr class="sep">
-    <h3>פרטי כניסת הורה</h3>
-    <div class="field"><label class="field-label">שם משתמש</label><input class="input" id="cfgParentUser" value="${state.parentAuth.username}"></div>
-    <div class="field"><label class="field-label">סיסמה</label><input class="input" id="cfgParentPass" value="${state.parentAuth.password}"></div>
-    <button class="btn btn-outline btn-block" onclick="saveParentAuth()">עדכון פרטי כניסה</button>
-  `);
-}
-function saveRewardConfig(){
-  state.rewardConfig.weeklyAmount = parseFloat(document.getElementById('cfgWeekly').value)||0;
-  state.rewardConfig.bonusAmount = parseFloat(document.getElementById('cfgBonus').value)||0;
-  state.rewardConfig.weeksForBonus = parseInt(document.getElementById('cfgWeeksForBonus').value)||4;
-  state.rewardConfig.fixHours = parseFloat(document.getElementById('cfgFixHours').value)||24;
-  state.rewardConfig.dailyDeadline = document.getElementById('cfgDailyDeadline').value || '20:00';
-  closeModal();
-  persistAndRender();
-}
-function saveParentAuth(){
-  state.parentAuth.username = document.getElementById('cfgParentUser').value.trim();
-  state.parentAuth.password = document.getElementById('cfgParentPass').value;
-  closeModal();
-  persistAndRender();
-}
-
-/* ============ ACTIONS: BACKUP / RESTORE ============ */
-function exportBackup(){
-  const dataStr = JSON.stringify(state, null, 2);
-  const blob = new Blob([dataStr], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  const dateStr = new Date().toISOString().slice(0,10);
-  a.href = url;
-  a.download = `גיבוי-אלוף-האלופים-${dateStr}.json`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url), 1000);
-}
-function triggerImportPicker(){
-  document.getElementById('importFileInput').click();
-}
-function handleImportFile(input){
-  const file = input.files && input.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try{
-      const parsed = JSON.parse(e.target.result);
-      if(!parsed.kids || !parsed.tasks || !parsed.rewardConfig){
-        alert('קובץ הגיבוי לא תקין.');
-        return;
-      }
-      if(!confirm('פעולה זו תחליף את כל הנתונים הקיימים בנתוני הגיבוי. להמשיך?')) return;
-      state = parsed;
-      persistAndRender();
-      alert('הגיבוי שוחזר בהצלחה.');
-    }catch(err){
-      alert('לא הצלחתי לקרוא את קובץ הגיבוי. ודא שזהו קובץ JSON תקין שיוצא מהאפליקציה.');
-    }
-    input.value = '';
-  };
-  reader.readAsText(file);
-}
-
-/* ============ MODAL ============ */
-function openModal(html){
-  document.getElementById('modalBox').innerHTML = `<div class="modal-close-row"><button class="icon-btn" style="background:#F1EAE0;color:var(--ink-soft);" onclick="closeModal()">✕ סגירה</button></div>` + html;
-  document.getElementById('modalOverlay').classList.add('open');
-}
-function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
-
-/* ============ NAV ============ */
-function switchParentTab(tab){ ui.parentTab = tab; ui.viewWeek = null; render(); }
-function switchKidTab(tab){ ui.kidTab = tab; render(); }
-
-/* ============ RENDER: LOGIN ============ */
-function renderLogin(){
-  return `
-  <div class="login-wrap">
-    <div class="login-logo">🏆</div>
-    <h1>אלוף האלופים</h1>
-    <p class="tag">ניהול משימות הבית למשפחה שלנו</p>
-    <div class="card login-card">
-      <div class="field"><label class="field-label">שם משתמש</label><input class="input" id="loginUser" placeholder="שם משתמש"></div>
-      <div class="field"><label class="field-label">סיסמה</label><input class="input" id="loginPass" type="password" placeholder="סיסמה"></div>
-      ${ui.loginError?`<p style="color:var(--coral-dark); font-size:13px; margin:-4px 0 10px;">${ui.loginError}</p>`:''}
-      <button class="btn btn-primary btn-block btn-lg" onclick="doLogin()">כניסה</button>
-    </div>
-  </div>`;
-}
-
-/* ============ RENDER: PARENT ============ */
-function renderParentTrail(kidId, weekKey){
-  const wk = ensureWeek(weekKey);
-  const days = wk.days[kidId];
-  const today = todayDayKey();
-  if(!days) return '<p class="muted">לא הוקצתה משימה השבוע</p>';
-  return `<div class="trail">${DAYS.map(d=>{
-    const day = days[d.key];
-    const st = getEffectiveDotState(day, d.key===today, weekKey, kidId, d.key);
-    const icon = {pending:'',waiting:'⏳',approved:'✓',needsfix:'!',opensnatch:'⚡',inactive:'∅'}[st];
-    const globallyInactive = isDayGloballyInactive(weekKey, d.key);
-    let actions = '';
-    const photoBtn = day.hasPhoto ? `<button class="icon-btn" style="background:#F1EAE0; color:var(--ink-soft); padding:4px 7px; font-size:11px;" onclick="viewDayPhoto('${kidId}','${d.key}')">📷</button>` : '';
-    if(st==='waiting'){
-      actions = `<div class="row" style="gap:3px; margin-top:4px; flex-wrap:wrap; justify-content:center;">
-        ${photoBtn}
-        <button class="icon-btn" style="background:var(--sage); padding:4px 7px; font-size:11px;" onclick="approveDay('${kidId}','${d.key}')">אשר</button>
-        <button class="icon-btn" style="background:var(--coral); padding:4px 7px; font-size:11px;" onclick="openRejectModal('${kidId}','${d.key}')">דחה</button>
-        <button class="icon-btn" style="background:var(--sky); padding:4px 7px; font-size:11px;" onclick="transferDayToSnatch('${kidId}','${d.key}')">העבר</button>
-      </div>`;
-    } else if(st==='needsfix' || st==='pending' || st==='opensnatch'){
-      actions = `<div class="row" style="gap:3px; margin-top:4px; flex-wrap:wrap; justify-content:center;">
-        <button class="icon-btn" style="background:var(--sage); padding:4px 7px; font-size:11px;" onclick="parentMarkDone('${kidId}','${d.key}')">✓ בוצע</button>
-        ${st!=='opensnatch'?`<button class="icon-btn" style="background:var(--sky); padding:4px 7px; font-size:11px;" onclick="transferDayToSnatch('${kidId}','${d.key}')">העבר</button>`:''}
-      </div>`;
-    } else if(st==='approved'){
-      actions = `<div class="row" style="gap:3px; margin-top:4px; justify-content:center;">
-        <button class="icon-btn" style="background:#F1EAE0; color:var(--ink-soft); padding:4px 7px; font-size:11px;" onclick="resetApprovedDay('${kidId}','${d.key}')">איפוס</button>
-      </div>`;
-    }
-    const inactiveToggle = globallyInactive ? '' : `<div style="margin-top:3px;"><button class="icon-btn" style="background:transparent; color:var(--ink-soft); border:1px solid var(--line); padding:3px 6px; font-size:10px;" onclick="toggleDayInactiveForKid('${kidId}','${d.key}')">${st==='inactive'?'הפעל':'לא פעיל'}</button></div>`;
-    return `<div class="trail-day">
-      <div class="trail-dot ${st} ${d.key===today?'today':''}">${icon}</div>
-      <div class="trail-label">${d.label}</div>
-      ${actions}
-      ${inactiveToggle}
-    </div>`;
-  }).join('')}</div>`;
-}
-
-function weekRangeLabel(weekKey){
-  const start = parseDateKey(weekKey);
-  const end = parseDateKey(weekKey);
-  end.setDate(end.getDate()+6);
-  const f = (d)=>d.toLocaleDateString('he-IL',{day:'2-digit',month:'2-digit'});
-  return `${f(start)}–${f(end)}`;
-}
-function renderWeekNav(){
-  const wkKey = activeWeekKey();
-  const isCurrent = isViewingCurrentWeek();
-  return `<div class="card" style="padding:10px 12px;">
-    <div class="row between">
-      <button class="icon-btn" style="background:#F1EAE0; color:var(--ink-soft);" onclick="shiftViewWeek(-1)">‹ שבוע קודם</button>
-      <div style="text-align:center;">
-        <b style="font-size:14px;">${isCurrent?'השבוע הנוכחי':'שבוע'}</b><br>
-        <span class="muted" style="font-size:12px;">${weekRangeLabel(wkKey)}</span>
-      </div>
-      <button class="icon-btn" style="background:#F1EAE0; color:var(--ink-soft);" onclick="shiftViewWeek(1)">שבוע הבא ›</button>
-    </div>
-    ${!isCurrent?`<button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="resetToCurrentWeek()">חזרה לשבוע הנוכחי</button>`:''}
-  </div>`;
-}
-function renderParentHome(){
-  const weekKey = activeWeekKey();
-  if(state.kids.length===0){
-    return `<div class="empty-state"><span class="emoji">👨‍👩‍👧‍👦</span>עוד לא הוספתם ילדים.<br><a class="linklike" onclick="switchParentTab('kids')">מעבר להוספת ילדים</a></div>`;
-  }
-  const kidsRows = state.kids.map(kid=>{
-    const wk = ensureWeek(weekKey);
-    const taskId = wk.assignments[kid.id];
-    const task = taskId ? getTask(taskId) : null;
-    const weekEarn = weekEarningsForKid(weekKey, kid.id) + bonusForWeek(weekKey, kid.id);
-    return `<div class="card">
-      <div class="row between">
-        <div class="row"><div class="avatar">${kid.avatar||'😊'}</div><div><b>${kid.name}</b><br><span class="muted">${task?task.name:'אין משימה השבוע'}</span></div></div>
-        <div style="text-align:left;">
-          <div class="chip chip-gold">${kidBalance(kid.id)} ₪ סה״כ</div><br>
-          <span class="muted" style="font-size:11px;">שבוע זה: ${weekEarn} ₪</span>
-        </div>
-      </div>
-      <hr class="sep">
-      ${renderParentTrail(kid.id, weekKey)}
-    </div>`;
-  }).join('');
-
-  const openSnatchDays = [];
-  state.kids.forEach(kid=>{
-    const wk = ensureWeek(weekKey);
-    const days = wk.days[kid.id];
-    if(!days) return;
-    DAYS.forEach(d=>{
-      if(isOpenForSnatch(days[d.key])){
-        const task = getTask(wk.assignments[kid.id]);
-        openSnatchDays.push(`<div class="row between" style="padding:6px 0;"><span>${kid.name} · ${task?task.name:''} · ${d.label}</span><span class="chip chip-sky">פתוח לחטיפה</span></div>`);
-      }
-    });
-  });
-  const pendingSnatchTasks = state.snatchTasks.filter(t=>t.status==='waiting_approval');
-
-  // Days that were snatched by another kid and are waiting for the parent's approval
-  const snatchedWaiting = [];
-  state.kids.forEach(owner=>{
-    const wk = ensureWeek(weekKey);
-    const days = wk.days[owner.id];
-    if(!days) return;
-    DAYS.forEach(d=>{
-      const day = days[d.key];
-      if(day.status==='waiting_approval' && day.snatchedBy){
-        const task = getTask(wk.assignments[owner.id]);
-        const snatcher = getKid(day.snatchedBy);
-        snatchedWaiting.push(`<div class="row between" style="padding:6px 0; flex-wrap:wrap; gap:6px;">
-          <span style="font-size:13px;">${task?task.name:''} · ${d.label}<br><span class="muted">במקום ${owner.name} · ביצע/ה: <b>${snatcher?snatcher.name:'?'}</b></span></span>
-          <div class="row" style="gap:4px;">
-            ${day.hasPhoto?`<button class="icon-btn" style="background:#F1EAE0; color:var(--ink-soft);" onclick="viewDayPhoto('${owner.id}','${d.key}')">📷</button>`:''}
-            <button class="icon-btn" style="background:var(--sage);" onclick="approveDay('${owner.id}','${d.key}')">אשר</button>
-            <button class="icon-btn" style="background:var(--coral);" onclick="openRejectModal('${owner.id}','${d.key}')">דחה</button>
-          </div>
-        </div>`);
-      }
-    });
-  });
-
-  return `
-    ${renderWeekNav()}
-    ${snatchedWaiting.length?`<div class="card" style="border:1.5px solid var(--gold);"><h3>⚡ חטיפות שממתינות לאישור שלך</h3>${snatchedWaiting.join('')}</div>`:''}
-    ${kidsRows}
-    ${openSnatchDays.length?`<div class="card"><h3>⚡ ימי משימה פתוחים לחטיפה</h3>${openSnatchDays.join('')}</div>`:''}
-    ${pendingSnatchTasks.length?`<div class="card"><h3>🎯 משימות חטיפה ממתינות לאישור</h3>${pendingSnatchTasks.map(t=>`
-      <div class="row between" style="padding:6px 0;">
-        <span>${t.title} · ${getKid(t.claimedBy)?.name||''}</span>
-        <div class="row" style="gap:4px;">
-          <button class="icon-btn" style="background:var(--sage);" onclick="approveSnatchTask('${t.id}')">אשר</button>
-          <button class="icon-btn" style="background:var(--coral);" onclick="rejectSnatchTask('${t.id}')">דחה</button>
-        </div>
-      </div>`).join('')}</div>`:''}
-  `;
-}
-
-function renderParentKids(){
-  const list = state.kids.map(kid=>`
-    <div class="kidrow">
-      <div class="avatar">${kid.avatar||'😊'}</div>
-      <div style="flex:1;">
-        <b>${kid.name}</b><br>
-        <span class="muted">משתמש: ${kid.username}</span>
-      </div>
-      <div class="chip chip-gold">${kidBalance(kid.id)} ₪</div>
-      <button class="btn btn-ghost" onclick="openKidForm('${kid.id}')">עריכה</button>
-    </div>
-  `).join('') || '<p class="muted">אין עדיין ילדים.</p>';
-  return `
-    <div class="card">
-      <h3>ילדי המשפחה</h3>
-      ${list}
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="openKidForm(null)">+ הוספת ילד/ה</button>
-    </div>
-  `;
-}
-
-function renderParentTasks(){
-  const list = sortedTasks().map((t,i,arr)=>{
-    const permLabel = t.allowedKidIds ? t.allowedKidIds.map(id=>getKid(id)?.name).filter(Boolean).join(', ') : 'כל הילדים';
-    return `<div class="card">
-      <div class="row between">
-        <b>${t.name}</b>
-        <div class="row" style="gap:2px;">
-          <button class="icon-btn" style="background:#F1EAE0;color:var(--ink-soft); padding:5px 8px;" onclick="moveTask('${t.id}',-1)" ${i===0?'disabled':''}>▲</button>
-          <button class="icon-btn" style="background:#F1EAE0;color:var(--ink-soft); padding:5px 8px;" onclick="moveTask('${t.id}',1)" ${i===arr.length-1?'disabled':''}>▼</button>
-        </div>
-      </div>
-      <p class="muted" style="margin:6px 0 0;">מורשים: ${permLabel}</p>
-      ${t.desc?`<p class="muted" style="margin:4px 0 0;">📝 ${t.desc}</p>`:''}
-      ${t.note?`<p class="muted" style="margin:4px 0 0;">💡 ${t.note}</p>`:''}
-      <button class="btn btn-ghost" style="margin-top:8px;" onclick="openTaskForm('${t.id}')">עריכה</button>
-    </div>`;
-  }).join('');
-  return `${list}<button class="btn btn-primary btn-block" onclick="openTaskForm(null)">+ משימה חדשה</button>`;
-}
-
-function renderParentWeek(){
-  const weekKey = activeWeekKey();
-  const wk = ensureWeek(weekKey);
-  const rows = state.kids.map(kid=>{
-    const options = `<option value="">— ללא —</option>` + sortedTasks().filter(t=>isKidAllowedForTask(kid.id,t)).map(t=>`<option value="${t.id}" ${wk.assignments[kid.id]===t.id?'selected':''}>${t.name}</option>`).join('');
-    return `<div class="row between" style="padding:8px 0; border-bottom:1px solid var(--line);">
-      <div class="row"><div class="avatar">${kid.avatar||'😊'}</div><b>${kid.name}</b></div>
-      <select style="width:170px;" onchange="assignKidTask('${kid.id}', this.value)">${options}</select>
-    </div>`;
-  }).join('') || '<p class="muted">אין עדיין ילדים.</p>';
-  return `
-    ${renderWeekNav()}
-    <div class="card">
-      <h3>הקצאת משימות לשבוע</h3>
-      ${rows}
-      <div class="row" style="margin-top:14px; gap:8px;">
-        <button class="btn btn-outline" onclick="copyPreviousWeek()">שכפול משבוע קודם</button>
-        <button class="btn btn-outline" onclick="autoRotateWeek()">רוטציה הוגנת</button>
-      </div>
-      <p class="muted" style="margin-top:8px;">רוטציה הוגנת: כל ילד יקבל משימה מסוימת שוב רק לאחר שכל שאר הילדים שיכולים לבצע אותה כבר קיבלו אותה.</p>
-    </div>
-    <div class="card">
-      <h3>ימים לא פעילים (כל המשפחה)</h3>
-      <p class="muted">סמנו ימים שבהם אין משימות לאף אחד (טיול, אירוע וכו'). הרצף השבועי של הילדים נשמר.</p>
-      <div class="row wrap" style="gap:6px; margin-top:8px;">
-        ${DAYS.map(d=>{
-          const on = isDayGloballyInactive(weekKey, d.key);
-          return `<span class="perm-pill ${on?'on':''}" onclick="toggleGlobalInactiveDay('${d.key}')">${d.label}</span>`;
-        }).join('')}
-      </div>
-    </div>
-  `;
-}
-
-function renderParentSnatch(){
-  const list = state.snatchTasks.map(t=>{
-    const expired = Date.now() > t.expiresAt && t.status==='open';
-    const statusChip = {
-      open:'<span class="chip chip-sky">פתוח</span>',
-      claimed:'<span class="chip chip-gold">נלקח</span>',
-      waiting_approval:'<span class="chip chip-gold">ממתין לאישור</span>',
-      approved:'<span class="chip chip-sage">אושר</span>',
-    }[t.status] || '';
-    return `<div class="card">
-      <div class="row between"><b>${t.title}</b>${expired?'<span class="chip chip-coral">פג תוקף</span>':statusChip}</div>
-      <p class="muted">${t.desc||''}</p>
-      <p class="muted">תגמול: ${t.reward} ${t.currency==='money'?'₪':'נק׳'} · תוקף עד ${fmtDateTime(t.expiresAt)}${t.restrictedTo?(' · מוגבל ל'+(getKid(t.restrictedTo)?.name||'')):''}</p>
-      ${t.claimedBy?`<p class="muted">בוצע ע״י: ${getKid(t.claimedBy)?.name||''}</p>`:''}
-      <div class="row" style="gap:6px; margin-top:8px;">
-        <button class="btn btn-ghost" onclick="openSnatchTaskForm('${t.id}')">עריכה</button>
-        ${t.status==='waiting_approval'?`<button class="btn btn-sage" onclick="approveSnatchTask('${t.id}')">אשר</button><button class="btn btn-coral" onclick="rejectSnatchTask('${t.id}')">דחה</button>`:''}
-      </div>
-    </div>`;
-  }).join('');
-  return `${list}<button class="btn btn-primary btn-block" onclick="openSnatchTaskForm(null)">+ משימת חטיפה חדשה</button>`;
-}
-
-function renderParentReports(){
-  const kidsBlocks = state.kids.map(kid=>{
-    const weekKeys = allWeekKeysSorted().filter(wk=>{
-      const w = state.weeks[wk];
-      return w && (w.assignments[kid.id] || weekEarningsForKid(wk, kid.id)>0);
-    }).reverse();
-    const weekRows = weekKeys.map(wk=>{
-      const earn = weekEarningsForKid(wk, kid.id);
-      const bonus = bonusForWeek(wk, kid.id);
-      const active = activeDaysCountForWeek(wk, kid.id);
-      const full = isWeekFullForKid(wk, kid.id);
-      return `<div class="row between" style="padding:5px 0; font-size:13px; border-bottom:1px solid var(--line);">
-        <span class="muted">${weekRangeLabel(wk)} · ${active} ימי פעילות${full?' · שבוע מלא ✓':''}${bonus>0?' · בונוס!':''}</span>
-        <b style="color:var(--sage-dark)">${earn+bonus} ₪</b>
-      </div>`;
-    }).join('') || '<p class="muted">אין עדיין פעילות.</p>';
-    const payments = kidLedger(kid.id).filter(l=>l.type==='payment').slice().reverse();
-    const payRows = payments.map(l=>`<div class="row between" style="padding:4px 0; font-size:13px;">
-        <span class="muted">${fmtDate(l.date)} · תשלום · ${l.label}</span>
-        <div class="row" style="gap:6px;">
-          <b style="color:var(--coral-dark)">${l.amount} ₪</b>
-          <button class="icon-btn" style="background:transparent; color:var(--ink-soft); border:1px solid var(--line); padding:2px 6px; font-size:10px;" onclick="deleteLedgerEntry('${l.id}')">✕</button>
-        </div>
-      </div>`).join('');
-    const manuals = kidLedger(kid.id).filter(l=>l.type==='manual').slice().reverse();
-    const manualRows = manuals.map(l=>`<div class="row between" style="padding:4px 0; font-size:13px;">
-        <span class="muted">${fmtDate(l.date)} · ${l.label}</span>
-        <div class="row" style="gap:6px;">
-          <b style="color:${l.amount>=0?'var(--sage-dark)':'var(--coral-dark)'}">${l.amount>=0?'+':''}${l.amount} ₪</b>
-          <button class="icon-btn" style="background:transparent; color:var(--ink-soft); border:1px solid var(--line); padding:2px 6px; font-size:10px;" onclick="deleteLedgerEntry('${l.id}')">✕</button>
-        </div>
-      </div>`).join('');
-    return `<div class="card">
-      <div class="row between">
-        <div class="row"><div class="avatar">${kid.avatar||'😊'}</div><div><b>${kid.name}</b><br><span class="muted">יתרה: ${kidBalance(kid.id)} ₪</span></div></div>
-      </div>
-      <div class="row" style="gap:6px; margin-top:10px;">
-        <button class="btn btn-gold" style="flex:1;" onclick="openPaymentModal('${kid.id}')">סימון תשלום</button>
-        <button class="btn btn-outline" style="flex:1;" onclick="openManualAdjustModal('${kid.id}')">+ תוספת ידנית</button>
-      </div>
-      <hr class="sep">
-      <b style="font-size:13px; color:var(--primary-dark);">רווחים לפי שבוע</b>
-      ${weekRows}
-      ${manualRows?`<b style="font-size:13px; color:var(--primary-dark); display:block; margin-top:8px;">תוספות ידניות</b>${manualRows}`:''}
-      ${payRows?`<b style="font-size:13px; color:var(--primary-dark); display:block; margin-top:8px;">תשלומים</b>${payRows}`:''}
-    </div>`;
-  }).join('') || '<p class="muted">אין עדיין ילדים.</p>';
-  return kidsBlocks;
-}
-
-function renderParentSettings(){
-  const notifStatus = notificationStatus();
-  const notifLabel = notifStatus==='granted' ? '✅ מופעלות' : notifStatus==='denied' ? '⛔ נחסמו (יש לאשר בהגדרות הדפדפן)' : 'לא מופעלות';
-  return `<div class="card">
-    <h3>התראות</h3>
-    <p class="muted">התראות יופיעו כשהאפליקציה פתוחה (גם ברקע) - למשל כשיש אישור ממתין. חשוב: לא יעבוד אם הדפדפן/האתר סגורים לגמרי.</p>
-    <p class="muted">סטטוס: ${notifLabel}</p>
-    ${notifStatus!=='granted' ? `<button class="btn btn-primary btn-block" onclick="enableNotifications()">🔔 הפעלת התראות</button>` : ''}
-  </div>
-  <div class="card">
-    <h3>הגדרות תגמול וכניסה</h3>
-    <p class="muted">תגמול שבועי: ${state.rewardConfig.weeklyAmount} ₪ (מתחלק יחסית לפי ימי פעילות) · בונוס: ${state.rewardConfig.bonusAmount} ₪ אחרי ${state.rewardConfig.weeksForBonus} שבועות מלאים · זמן תיקון: ${state.rewardConfig.fixHours} שעות · שעת יעד יומית: ${state.rewardConfig.dailyDeadline||'20:00'}</p>
-    <button class="btn btn-primary btn-block" onclick="openRewardConfigModal()">עריכת הגדרות</button>
-  </div>
-  <div class="card">
-    <h3>גיבוי ושחזור</h3>
-    <p class="muted">מומלץ לייצא גיבוי מדי פעם, כדי לא לאבד היסטוריה במקרה שהמנוי או הפרסום ישתנו.</p>
-    <div class="row" style="gap:8px;">
-      <button class="btn btn-gold" style="flex:1;" onclick="exportBackup()">⬇️ ייצוא גיבוי</button>
-      <button class="btn btn-outline" style="flex:1;" onclick="triggerImportPicker()">⬆️ שחזור מגיבוי</button>
-    </div>
-    <input type="file" id="importFileInput" accept="application/json" style="display:none;" onchange="handleImportFile(this)">
-  </div>
-  <div class="card">
-    <p class="muted">הנתונים באפליקציה זו נשמרים במאגר משותף לכל מי שנכנס אליה עם קישור זה (ההורה וכל הילדים). אין צורך בהתחברות מאובטחת מכיוון שהיא מיועדת לשימוש פנימי במשפחה בלבד.</p>
-  </div>`;
-}
-
-function renderParentApp(){
-  const tabs = [
-    {key:'home', label:'בית'},
-    {key:'kids', label:'ילדים'},
-    {key:'tasks', label:'משימות'},
-    {key:'week', label:'שבוע'},
-    {key:'snatch', label:'חטיפה'},
-    {key:'reports', label:'דוחות'},
-    {key:'settings', label:'הגדרות'},
-  ];
-  const tabbar = `<div class="tabbar">${tabs.map(t=>`<div class="tab-chip ${ui.parentTab===t.key?'active':''}" onclick="switchParentTab('${t.key}')">${t.label}</div>`).join('')}</div>`;
-  let body = '';
-  if(ui.parentTab==='home') body = renderParentHome();
-  else if(ui.parentTab==='kids') body = renderParentKids();
-  else if(ui.parentTab==='tasks') body = renderParentTasks();
-  else if(ui.parentTab==='week') body = renderParentWeek();
-  else if(ui.parentTab==='snatch') body = renderParentSnatch();
-  else if(ui.parentTab==='reports') body = renderParentReports();
-  else if(ui.parentTab==='settings') body = renderParentSettings();
-
-  return `
-    <div class="header">
-      <div class="title">🏆 אלוף האלופים <span class="sub">· מצב הורה</span></div>
-      <button class="icon-btn" onclick="logout()">יציאה</button>
-    </div>
-    ${tabbar}
-    <div class="content">${body}</div>
-  `;
-}
-
-/* ============ RENDER: KID ============ */
-function renderKidToday(){
-  const kid = getKid(session.kidId);
-  const weekKey = currentWeekKey();
-  const wk = ensureWeek(weekKey);
-  const taskId = wk.assignments[kid.id];
-  const task = taskId ? getTask(taskId) : null;
-  const today = todayDayKey();
-  if(!task){
-    return `<div class="empty-state"><span class="emoji">🗓️</span>עדיין אין לך משימה השבוע.<br>בקש/י מההורים להקצות משימה.</div>`;
-  }
-  const days = ensureKidDays(weekKey, kid.id);
-  const todayObj = days[today];
-  const st = getEffectiveDotState(todayObj, true, weekKey, kid.id, today);
-
-  let mainAction = '';
-  if(st==='inactive'){
-    mainAction = `<div class="chip chip-muted" style="font-size:14px; padding:10px 16px;">∅ יום לא פעיל – אין משימה היום, והרצף שלך נשמר 😊</div>`;
-  } else if(st==='pending'){
-    const deadlineNote = state.rewardConfig.dailyDeadline ? `<p class="muted" style="margin:0 0 10px;">⏰ יש לבצע עד השעה ${state.rewardConfig.dailyDeadline}</p>` : '';
-    mainAction = `${deadlineNote}
-      <button class="btn btn-primary btn-block btn-lg" onclick="markDayDone('${kid.id}','${today}')">✓ ביצעתי!</button>
-      <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="triggerPhotoPicker('${kid.id}','${today}')">📷 ביצעתי + צילום</button>`;
-  } else if(st==='waiting'){
-    mainAction = `<div class="chip chip-gold" style="font-size:14px; padding:10px 16px;">⏳ ממתין לאישור הורה</div>`;
-  } else if(st==='approved'){
-    mainAction = `<div class="chip chip-sage" style="font-size:14px; padding:10px 16px;">✓ בוצע ואושר! כל הכבוד</div>`;
-  } else if(st==='needsfix'){
-    let timeLeftNote = '';
-    if(todayObj.fixDeadline){
-      const msLeft = todayObj.fixDeadline - Date.now();
-      if(msLeft > 0){
-        const hoursLeft = Math.floor(msLeft/3600000);
-        const minsLeft = Math.floor((msLeft%3600000)/60000);
-        timeLeftNote = `<p class="muted" style="margin:6px 0 0;">⏳ יש לך עוד ${hoursLeft} שעות ו-${minsLeft} דקות לתקן (עד ${fmtDateTime(todayObj.fixDeadline)})</p>`;
-      } else {
-        timeLeftNote = `<p class="muted" style="margin:6px 0 0;">⚠️ הזמן לתיקון עבר</p>`;
-      }
-    }
-    mainAction = `<div class="chip chip-coral" style="font-size:13px; padding:10px 14px; display:block;">נדרש תיקון: ${todayObj.note||''}</div>
-      ${timeLeftNote}
-      <button class="btn btn-primary btn-block" style="margin-top:10px;" onclick="markDayDone('${kid.id}','${today}')">תיקנתי, לבדיקה מחדש</button>
-      <button class="btn btn-outline btn-block" style="margin-top:8px;" onclick="triggerPhotoPicker('${kid.id}','${today}')">📷 תיקנתי + צילום</button>`;
-  } else if(st==='opensnatch'){
-    mainAction = `<div class="chip chip-sky" style="font-size:13px; padding:10px 14px;">הזמן לתיקון עבר – המשימה פתוחה לחטיפה על ידי אח/אחות אחר/ת.</div>`;
-  }
-
-  return `
-    <div class="card" style="text-align:center;">
-      <div class="avatar lg" style="margin:0 auto 8px;">${kid.avatar||'😊'}</div>
-      <h2 style="margin:0;">שלום ${kid.name}! 👋</h2>
-      <p class="muted" style="margin:4px 0 16px;">המשימה שלך השבוע:</p>
-      <h3 style="margin:0 0 6px; color:var(--primary-dark);">${task.name}</h3>
-      ${task.desc?`<p class="muted" style="margin:0 0 16px;">${task.desc}</p>`:'<div style="height:10px;"></div>'}
-      ${mainAction}
-    </div>
-    <div class="card">
-      <h3>לוח השבוע שלי</h3>
-      ${renderKidTrail(kid.id, weekKey)}
-    </div>
-  `;
-}
-function renderKidTrail(kidId, weekKey){
-  const wk = ensureWeek(weekKey);
-  const days = wk.days[kidId];
-  const today = todayDayKey();
-  return `<div class="trail">${DAYS.map(d=>{
-    const day = days[d.key];
-    const st = getEffectiveDotState(day, d.key===today, weekKey, kidId, d.key);
-    const icon = {pending:'',waiting:'⏳',approved:'✓',needsfix:'!',opensnatch:'⚡',inactive:'∅'}[st];
-    return `<div class="trail-day">
-      <div class="trail-dot ${st} ${d.key===today?'today':''}">${icon}</div>
-      <div class="trail-label">${d.label}</div>
-    </div>`;
-  }).join('')}</div>`;
-}
-
-function renderKidSnatch(){
-  const kid = getKid(session.kidId);
-  const weekKey = currentWeekKey();
-  const wk = ensureWeek(weekKey);
-
-  // Days I've snatched, awaiting my action
-  const mySnatched = [];
-  state.kids.forEach(owner=>{
-    const days = wk.days[owner.id];
-    if(!days) return;
-    DAYS.forEach(d=>{
-      const day = days[d.key];
-      if(day.snatchedBy===kid.id && (day.status==='pending' || day.status==='waiting_approval')){
-        const task = getTask(wk.assignments[owner.id]);
-        mySnatched.push({day, dayKey:d.key, dayLabel:d.label, ownerId:owner.id, taskName: task?task.name:''});
-      }
-    });
-  });
-
-  // Open day-tasks anyone can snatch (excluding my own row)
-  const openDays = [];
-  state.kids.forEach(owner=>{
-    const days = wk.days[owner.id];
-    if(!days) return;
-    DAYS.forEach(d=>{
-      const day = days[d.key];
-      if(isOpenForSnatch(day)){
-        const task = getTask(wk.assignments[owner.id]);
-        if(task && isKidAllowedForTask(kid.id, task) && owner.id!==kid.id){
-          openDays.push({dayKey:d.key, dayLabel:d.label, ownerId:owner.id, taskName:task.name});
-        }
-      }
-    });
-  });
-
-  const bonusTasks = state.snatchTasks.filter(t=>{
-    if(Date.now() > t.expiresAt && t.status==='open') return false;
-    if(t.restrictedTo && t.restrictedTo!==kid.id) return false;
-    return t.status==='open' || t.claimedBy===kid.id;
-  });
-
-  let html = '';
-  if(mySnatched.length){
-    html += `<div class="card"><h3>המשימות שחטפתי</h3>` + mySnatched.map(m=>`
-      <div class="row between" style="padding:6px 0;">
-        <span>${m.taskName} · ${m.dayLabel}</span>
-        ${m.day.status==='pending' ? `<button class="btn btn-primary" onclick="markDayDone('${m.ownerId}','${m.dayKey}')">✓ ביצעתי</button>` : `<span class="chip chip-gold">ממתין לאישור</span>`}
-      </div>`).join('') + `</div>`;
-  }
-  if(openDays.length){
-    html += `<div class="card"><h3>⚡ ימי משימה פתוחים לחטיפה</h3>` + openDays.map(o=>`
-      <div class="row between" style="padding:6px 0;">
-        <span>${o.taskName} · ${o.dayLabel}</span>
-        <button class="btn btn-sky" onclick="claimDaySnatch('${o.ownerId}','${o.dayKey}')">אני לוקח/ת</button>
-      </div>`).join('') + `</div>`;
-  }
-  html += `<div class="card"><h3>🎯 משימות בונוס</h3>`;
-  if(bonusTasks.length===0){
-    html += `<p class="muted">אין כרגע משימות בונוס זמינות.</p>`;
-  } else {
-    html += bonusTasks.map(t=>{
-      let action = '';
-      if(t.status==='open') action = `<button class="btn btn-sky btn-block" onclick="claimSnatchTask('${t.id}')">אני לוקח/ת</button>`;
-      else if(t.status==='claimed' && t.claimedBy===kid.id) action = `<button class="btn btn-primary btn-block" onclick="kidCompleteSnatchTask('${t.id}')">✓ ביצעתי</button>`;
-      else if(t.status==='waiting_approval' && t.claimedBy===kid.id) action = `<div class="chip chip-gold">ממתין לאישור הורה</div>`;
-      return `<div class="snatch-card">
-        <b>${t.title}</b><br>
-        <span class="muted">${t.desc||''}</span><br>
-        <span class="chip chip-gold" style="margin-top:6px;">${t.reward} ${t.currency==='money'?'₪':'נק׳'}</span>
-        <div style="margin-top:8px;">${action}</div>
-      </div>`;
-    }).join('');
-  }
-  html += `</div>`;
-  return html;
-}
-
-function renderKidStats(){
-  const kid = getKid(session.kidId);
-  const fullWeeks = fullWeeksCountUpTo(currentWeekKey(), kid.id);
-  const bonusProgress = fullWeeks % state.rewardConfig.weeksForBonus;
-  const notifStatus = notificationStatus();
-  const weekKeys = allWeekKeysSorted().filter(wk=>{
-    const w = state.weeks[wk];
-    return w && (w.assignments[kid.id] || weekEarningsForKid(wk, kid.id)>0);
-  }).reverse();
-  const weekRows = weekKeys.map(wk=>{
-    const earn = weekEarningsForKid(wk, kid.id);
-    const bonus = bonusForWeek(wk, kid.id);
-    const active = activeDaysCountForWeek(wk, kid.id);
-    const full = isWeekFullForKid(wk, kid.id);
-    return `<div class="row between" style="padding:5px 0; font-size:13px; border-bottom:1px solid var(--line);">
-      <span class="muted">${weekRangeLabel(wk)} · ${active} ימים${full?' · מלא ✓':''}${bonus>0?' 🎁':''}</span>
-      <b style="color:var(--sage-dark)">${earn+bonus} ₪</b>
-    </div>`;
-  }).join('') || '<p class="muted">אין עדיין פעילות.</p>';
-  return `
-    ${notifStatus!=='granted' ? `<div class="card"><h3>🔔 התראות</h3><p class="muted">קבל/י התראה כשהמשימה שלך מאושרת או דורשת תיקון.</p><button class="btn btn-primary btn-block" onclick="enableNotifications()">הפעלת התראות</button></div>` : ''}
-    <div class="card" style="text-align:center;">
-      <p class="muted">היתרה שלי</p>
-      <div class="money-big">${kidBalance(kid.id)} ₪</div>
-      <p class="muted" style="margin-top:6px;">שולם עד כה: ${kidTotalPaid(kid.id)} ₪ · נקודות: ${kidPoints(kid.id)}</p>
-    </div>
-    <div class="card">
-      <h3>התקדמות לבונוס החודשי</h3>
-      <div class="progressbar"><div style="width:${(bonusProgress/state.rewardConfig.weeksForBonus)*100}%"></div></div>
-      <p class="muted" style="margin-top:6px;">${bonusProgress}/${state.rewardConfig.weeksForBonus} שבועות מלאים · בונוס הבא: ${state.rewardConfig.bonusAmount} ₪</p>
-    </div>
-    <div class="card row between">
-      <div><span class="emoji" style="font-size:26px;">🔥</span></div>
-      <div style="flex:1;"><b>${kidStreak(kid.id)}</b> שבועות ברצף</div>
-    </div>
-    <div class="card">
-      <h3>שבועות מלאים החודש</h3>
-      <p style="font-size:26px; font-weight:800; color:var(--primary-dark); margin:0;">${kidWeeklyCompletionsThisMonth(kid.id)}</p>
-    </div>
-    <div class="card">
-      <h3>הרווחים שלי לפי שבוע</h3>
-      ${weekRows}
-    </div>
-  `;
-}
-
-function renderKidApp(){
-  const kid = getKid(session.kidId);
-  if(!kid){ session={role:null,kidId:null}; return renderLogin(); }
-  let body = '';
-  if(ui.kidTab==='today') body = renderKidToday();
-  else if(ui.kidTab==='snatch') body = renderKidSnatch();
-  else if(ui.kidTab==='stats') body = renderKidStats();
-
-  return `
-    <div class="header">
-      <div class="title">🏆 אלוף האלופים</div>
-      <button class="icon-btn" onclick="logout()">יציאה</button>
-    </div>
-    <div class="content">${body}</div>
-    <div class="bottom-nav">
-      <button class="nav-btn ${ui.kidTab==='today'?'active':''}" onclick="switchKidTab('today')"><span class="emoji">🏠</span>היום</button>
-      <button class="nav-btn ${ui.kidTab==='snatch'?'active':''}" onclick="switchKidTab('snatch')"><span class="emoji">⚡</span>חטיפות</button>
-      <button class="nav-btn ${ui.kidTab==='stats'?'active':''}" onclick="switchKidTab('stats')"><span class="emoji">⭐</span>ההישגים שלי</button>
-    </div>
-  `;
-}
-
-/* ============ MAIN RENDER ============ */
-function render(){
-  const app = document.getElementById('app');
-  if(!state){
-    app.innerHTML = `<div class="empty-state" style="padding-top:60px;">טוען...</div>`;
-    return;
-  }
-  if(!session.role){ app.innerHTML = renderLogin(); return; }
-  if(session.role==='parent'){ app.innerHTML = renderParentApp(); return; }
-  if(session.role==='kid'){ app.innerHTML = renderKidApp(); return; }
-}
-
-/* ============ INIT ============ */
-async function waitForFirebaseReady(maxWaitMs){
-  const start = Date.now();
-  while(typeof window.__firebaseReady === 'undefined' && (Date.now() - start) < maxWaitMs){
-    await new Promise(r => setTimeout(r, 50));
-  }
-}
-function migrateState(st){
-  if(!st) return st;
-  // Ensure containers exist
-  if(!st.globalInactiveDays) st.globalInactiveDays = {};
-  if(!st.ledger) st.ledger = [];
-  if(!st.rewardConfig.dailyDeadline) st.rewardConfig.dailyDeadline = '20:00';
-  // Remove obsolete auto-generated earnings entries (now computed live).
-  // Keep ONLY manual 'payment' entries; weekly/bonus/snatch are recomputed.
-  st.ledger = st.ledger.filter(l => l.type === 'payment' || l.type === 'manual');
-  // Ensure tasks have desc field
-  (st.tasks||[]).forEach(t=>{ if(t.desc===undefined) t.desc=''; });
-  // --- Fix legacy week keys ---
-  // Older versions built week keys with toISOString(), which (in Israel, UTC+2/+3)
-  // stored the FRIDAY date instead of the week's SATURDAY start.
-  // Shift any Friday-dated key forward by one day so old history lines up again.
-  const shiftKey = (key)=>{
-    const d = parseDateKey(key);
-    if(d.getDay()===5){ d.setDate(d.getDate()+1); return dateKeyLocal(d); }
-    return key;
-  };
-  const remap = (obj)=>{
-    if(!obj) return obj;
-    const out = {};
-    Object.keys(obj).forEach(k=>{
-      const nk = shiftKey(k);
-      // if both old and new exist, keep the one with more data
-      if(out[nk] && JSON.stringify(out[nk]).length > JSON.stringify(obj[k]).length) return;
-      out[nk] = obj[k];
-    });
-    return out;
-  };
-  st.weeks = remap(st.weeks);
-  st.globalInactiveDays = remap(st.globalInactiveDays);
-  // Clean obsolete config
-  if('snatchDayAmount' in st.rewardConfig) delete st.rewardConfig.snatchDayAmount;
-  return st;
-}
-async function init(){
-  await waitForFirebaseReady(6000);
-  if(!window.__firebaseReady){
-    document.getElementById('app').innerHTML = `
-      <div class="empty-state" style="padding-top:60px;">
-        <span class="emoji">🔧</span>
-        <b>עדיין לא חובר ל-Firebase</b><br>
-        <p class="muted">יש להדביק את פרטי הקונפיגורציה מפרויקט ה-Firebase שלכם בקוד (בראש הקובץ, תחת firebaseConfig) כדי שהאפליקציה תוכל לשמור נתונים. אם כבר הדבקתם - נסו לרענן את הדף.</p>
-      </div>`;
-    return;
-  }
-  const loaded = await loadState();
-  state = migrateState(loaded) || defaultState();
-  const savedSession = loadSession();
-  if(savedSession.role==='parent'){
-    session = savedSession;
-  } else if(savedSession.role==='kid' && getKid(savedSession.kidId)){
-    session = savedSession;
-  } else {
-    session = {role:null, kidId:null};
-    clearSession();
-  }
-  render();
-
-  // Live sync: reflect changes from other devices immediately + fire notifications
-  window.__firebaseSubscribe((json)=>{
-    const incoming = migrateState(json ? JSON.parse(json) : defaultState());
-    checkForNotifications(state, incoming);
-    state = incoming;
-    render();
-  });
-}
-init();
-</script>
+<script src="js/logic.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+<script type="module" src="js/store.js?v=2"></script>
 </body>
 </html>

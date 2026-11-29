@@ -1,0 +1,47 @@
+name: scheduler
+
+# Every 10 minutes: apply the clock rules (21:00 transfers, 08:30 closings,
+# Saturday rotation, reminders) and send queued push notifications.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write   # lets the keep-alive step below re-enable this workflow
+
+concurrency:
+  group: scheduler
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      TZ: Asia/Jerusalem
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: scheduler/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: scheduler
+      - run: node run.js
+        working-directory: scheduler
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+      # GitHub pauses scheduled workflows after 60 days without commits.
+      # Re-enabling it once a day keeps it running indefinitely.
+      - name: keep alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # once a day, in the first run after 03:00
+          if [ "$(date +%H)" = "03" ] && [ "$(date +%M)" -lt 10 ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/scheduler.yml/enable" || true
+          fi

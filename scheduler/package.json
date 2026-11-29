@@ -1,0 +1,8 @@
+{
+  "name": "aluf-scheduler",
+  "private": true,
+  "description": "Runs every 10 minutes on GitHub Actions: applies the clock rules (21:00, 08:30, Saturday rotation) and sends push notifications.",
+  "main": "run.js",
+  "scripts": { "start": "node run.js" },
+  "dependencies": { "firebase-admin": "^12.7.0" }
+}
