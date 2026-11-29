@@ -12,7 +12,7 @@ function takeDue(st, now) {
   const send = [], keep = [];
   for (const n of st.outbox || []) {
     if (n.expires && n.expires < now) continue;   // no longer relevant → drop
-    if (quiet) keep.push(n); else send.push(n);
+    if (quiet && !n.test) keep.push(n); else send.push(n);
   }
   st.outbox = keep;
   return send;

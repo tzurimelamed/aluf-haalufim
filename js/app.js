@@ -165,11 +165,14 @@
   }
   function go(tab) { ui.tab = tab; if (session.role === 'parent' && tab !== 'today' && tab !== 'week' && tab !== 'snatch') ui.viewWeek = null; render(); window.scrollTo(0, 0); }
   function pushCard(role, kidId) {
-    if (Store.pushEnabledHere()) return '';
+    if (Store.pushEnabledHere()) return role === 'parent' ? `<section class="note-card"><b>🔔 ההתראות פעילות במכשיר הזה</b><p>אפשר לשלוח התראת בדיקה. היא תגיע תוך כ-10 דקות, גם בשעות השקט.</p><button class="btn btn-line" onclick="App.testPush()">שליחת התראת בדיקה</button></section>` : '';
     return `<section class="note-card">
       <b>🔔 קבלת התראות לטלפון</b>
       <p>באייפון: קודם מוסיפים את האפליקציה למסך הבית דרך Safari ← שיתוף ← "הוסף למסך הבית", פותחים משם ורק אז לוחצים כאן.</p>
       <button class="btn btn-plum" onclick="App.enablePush()">הפעלת התראות</button></section>`;
+  }
+  function testPush() {
+    act((st, now) => { st.outbox.push({ id: L.uid(), to: { role: 'parent' }, title: '🔔 בדיקה', body: 'ההתראות של אלוף האלופים עובדות!', at: now, expires: now + 3600000, test: true }); }, 'נשלח. אמור להגיע תוך כ-10 דקות');
   }
   async function enablePush() {
     setBusy(true);
@@ -801,7 +804,7 @@
   }
 
   window.App = {
-    login, logout, go, shiftWeek, enablePush, closeSheet,
+    login, logout, go, shiftWeek, enablePush, testPush, closeSheet,
     pickPhoto, onPhoto, viewPhoto,
     kidDone, kidExtension, kidDecline, confirmDecline, claim, bonusClaim, bonusDone,
     daySheet, approve, markDone, markNotDone, reset, transfer, toggleInactive, rejectSheet, confirmReject,

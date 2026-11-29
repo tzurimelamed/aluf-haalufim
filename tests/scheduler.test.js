@@ -22,6 +22,8 @@ ok(takeDue(st, T('2026-12-05T20:05')).length === 1, 'sent after shabbat ends');
 st.outbox = [{ id: 3, to: { role: 'parent' }, title: 'z', expires: T('2026-12-08T09:00') }];
 ok(takeDue(st, T('2026-12-07T23:00')).length === 0, 'held at night');
 ok(takeDue(st, T('2026-12-08T07:05')).length === 1, 'sent in the morning');
+st.outbox = [{ id: 9, to: { role: 'parent' }, title: 'test', test: true, expires: T('2026-12-08T09:00') }];
+ok(takeDue(st, T('2026-12-07T23:30')).length === 1, 'test notification ignores quiet hours');
 // key file copied on a phone with line breaks inside the private key
 const { parseServiceAccount } = require('../scheduler/run.js');
 const good = JSON.stringify({ type: 'service_account', project_id: 'aluf-haalufim', private_key: '-----BEGIN PRIVATE KEY-----\nABCDEF\nGHIJ\n-----END PRIVATE KEY-----\n' }, null, 2);
