@@ -32,8 +32,40 @@ function recipients(st, tokens, to) {
   return [];
 }
 
+// Copying the key file on a phone often inserts real line breaks inside the long
+// strings, which makes the JSON invalid. Remove raw control characters that sit
+// inside string values (the key's own "\n" escapes are two normal chars and stay).
+function parseServiceAccount(raw) {
+  raw = raw.trim().replace(/^\uFEFF/, '');
+  try { return normalizeKey(JSON.parse(raw)); } catch (e) { /* try to repair below */ }
+  let out = '', inStr = false, esc = false;
+  for (const ch of raw) {
+    if (inStr) {
+      if (esc) { out += ch; esc = false; continue; }
+      if (ch === '\\') { out += ch; esc = true; continue; }
+      if (ch === '"') { inStr = false; out += ch; continue; }
+      if (ch < ' ') continue;          // drop line breaks/tabs inside strings
+      out += ch;
+    } else {
+      if (ch === '"') inStr = true;
+      out += ch;
+    }
+  }
+  return normalizeKey(JSON.parse(out));
+}
+// Rebuild the private key in standard PEM shape, whatever happened to its line breaks.
+function normalizeKey(sa) {
+  if (sa && typeof sa.private_key === 'string') {
+    const body = sa.private_key.replace(/\\n/g, '\n')
+      .replace(/-----BEGIN PRIVATE KEY-----|-----END PRIVATE KEY-----/g, '')
+      .replace(/[^A-Za-z0-9+/=]/g, '');
+    sa.private_key = '-----BEGIN PRIVATE KEY-----\n' + body.match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n';
+  }
+  return sa;
+}
+
 async function main() {
-  const sa = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
+  const sa = parseServiceAccount(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
   if (!sa.project_id) { console.log('FIREBASE_SERVICE_ACCOUNT secret not set yet — skipping.'); return; }
   admin.initializeApp({ credential: admin.credential.cert(sa) });
   const db = admin.firestore();
@@ -87,5 +119,5 @@ async function main() {
   }
 }
 
-module.exports = { takeDue, recipients };
+module.exports = { takeDue, recipients, parseServiceAccount };
 if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
