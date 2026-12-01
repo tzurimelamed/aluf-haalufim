@@ -278,7 +278,7 @@
 
           if (day.status === 'pending' && now >= doneBy) {
             openSnatch(st, now, weekKey, kidId, dayKey, 'timeout', snatchCloseForDay(st, weekKey, dayKey));
-            notify(st, now, { kidId }, 'המשימה עברה לחטיפה', `לא סימנת ביצוע עד ${fmtTime(doneBy)}, ולכן המשימה של היום עברה לחטיפה.`);
+            notify(st, now, { kidId }, 'המשימה עברה לחטיפה', `לא סימנת ביצוע עד ${fmtTime(doneBy)}, ולכן המשימה עברה לחטיפה. אפשר עדיין לקחת אותה בחזרה עד ${fmtTime(snatchCloseForDay(st, weekKey, dayKey))}.`);
             changed = true;
           } else if (day.status === 'needs_fix' && !day.snatchedBy && day.fixDeadline && now >= day.fixDeadline) {
             openSnatch(st, now, weekKey, kidId, dayKey, 'fix_timeout', nextSnatchClose(st, day.fixDeadline));
@@ -415,6 +415,8 @@
   }
 
   /* ---------------- money ---------------- */
+  // Someone else took this day (a reclaim by the owner doesn't count as "taken")
+  const takenByOther = (day, ownerId) => !!day.snatchedBy && day.snatchedBy !== ownerId;
   function activeDaysCount(st, weekKey, kidId) {
     const wk = st.weeks[weekKey];
     if (!wk || !wk.days[kidId]) return 0;
@@ -435,7 +437,7 @@
       DAYS.forEach(d => {
         if (isInactive(st, weekKey, kidId, d.key)) return;
         const day = mine[d.key];
-        if (day.status === 'approved' && !day.snatchedBy) total += v;
+        if (day.status === 'approved' && !takenByOther(day, kidId)) total += v;
       });
     }
     Object.keys(wk.days).forEach(ownerId => {
@@ -457,7 +459,7 @@
       if (isInactive(st, weekKey, kidId, d.key)) return true;
       any = true;
       const day = wk.days[kidId][d.key];
-      return day.status === 'approved' && !day.snatchedBy;
+      return day.status === 'approved' && !takenByOther(day, kidId);
     });
     return any && ok;
   }
@@ -529,8 +531,8 @@
     const day = getDay(st, weekKey, ownerId, dayKey);
     if (!day || day.status !== 'open_snatch' || day.snatchedBy) return false;
     if (day.snatchDeadline && now >= day.snatchDeadline) return false;
-    if (ownerId === kidId) return false;
     day.status = 'snatch_claimed';
+    if (ownerId === kidId) day.reclaimed = true;
     day.snatchedBy = kidId;
     day.claimedAt = now;
     return true;
@@ -605,11 +607,11 @@
     if (!day) return { s: 'none', label: '' };
     switch (day.status) {
       case 'inactive': return { s: 'inactive', label: 'לא פעיל' };
-      case 'approved': return day.snatchedBy ? { s: 'lost', label: 'בוצע ע״י אח/ות' } : { s: 'approved', label: 'אושר' };
-      case 'waiting_approval': return day.snatchedBy ? { s: 'lost', label: 'נחטף' } : { s: 'waiting', label: 'ממתין לאישור' };
-      case 'needs_fix': return day.snatchedBy ? { s: 'lost', label: 'נחטף' } : { s: 'fix', label: 'נדרש תיקון' };
+      case 'approved': return takenByOther(day, kidId) ? { s: 'lost', label: 'בוצע ע״י אח/ות' } : { s: 'approved', label: 'אושר' };
+      case 'waiting_approval': return takenByOther(day, kidId) ? { s: 'lost', label: 'נחטף' } : { s: 'waiting', label: 'ממתין לאישור' };
+      case 'needs_fix': return takenByOther(day, kidId) ? { s: 'lost', label: 'נחטף' } : { s: 'fix', label: 'נדרש תיקון' };
       case 'open_snatch': return { s: 'snatch', label: 'פתוח לחטיפה' };
-      case 'snatch_claimed': return { s: 'lost', label: 'נחטף' };
+      case 'snatch_claimed': return takenByOther(day, kidId) ? { s: 'lost', label: 'נחטף' } : { s: 'reclaimed', label: 'לקחת בחזרה' };
       case 'not_done': return { s: 'missed', label: 'לא בוצע' };
       default: {
         const due = doneByTs(st, weekKey, kidId, dayKey);
@@ -629,7 +631,7 @@
     notify, applyClock, rotationHistory, computeFairAssignment, ensureRotation,
     activeDaysCount, perDayValue, weekEarnings, isWeekFull, weekBonus, fullWeeksUpTo, weekKeysSorted,
     kidLedger, kidTotalPaid, kidBalance, kidPoints, kidStreak,
-    actions: A, dayView, isQuiet,
+    actions: A, dayView, isQuiet, takenByOther,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Logic = api;

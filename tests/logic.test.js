@@ -75,14 +75,44 @@ ok(L.shiftWeekKey('2026-03-21', 1) === '2026-03-28', 'shift across DST (Israel 2
   ok(L.actions.kidDecline(st, T('2026-11-29T14:00'), '2026-11-28', 'k0', 'sun'), 'kid can decline in advance');
   const d = L.getDay(st, '2026-11-28', 'k0', 'sun');
   ok(d.status === 'open_snatch' && d.snatchReason === 'declined', 'declined day opens for snatch immediately');
-  ok(!L.actions.kidClaim(st, T('2026-11-29T14:05'), '2026-11-28', 'k0', 'sun', 'k0'), 'owner cannot snatch own task');
-  ok(L.actions.kidClaim(st, T('2026-11-29T14:05'), '2026-11-28', 'k0', 'sun', 'k1'), 'sibling snatches');
+    ok(L.actions.kidClaim(st, T('2026-11-29T14:05'), '2026-11-28', 'k0', 'sun', 'k1'), 'sibling snatches');
   ok(!L.actions.kidClaim(st, T('2026-11-29T14:06'), '2026-11-28', 'k0', 'sun', 'k2'), 'second sibling cannot snatch a taken task');
   L.actions.kidDone(st, T('2026-11-29T19:00'), '2026-11-28', 'k0', 'sun', 'k1');
   L.actions.approve(st, T('2026-11-29T20:00'), '2026-11-28', 'k0', 'sun');
   ok(L.weekEarnings(st, '2026-11-28', 'k1') === Math.round(10 / 7 * 100) / 100, 'snatcher earns the owner day value');
   ok(L.weekEarnings(st, '2026-11-28', 'k0') === 0, 'owner earns nothing for the snatched day');
   ok(!L.isWeekFull(st, '2026-11-28', 'k0'), 'snatched day breaks owner full week');
+}
+
+/* ---------- owner takes their own day back after it moved to snatch ---------- */
+{
+  const st = baseState(T('2026-11-20T00:00'));
+  weekWith(st, '2026-11-28', { k0: 't0', k1: 't1' });
+  L.applyClock(st, T('2026-11-29T21:01'));
+  ok(L.getDay(st, '2026-11-28', 'k0', 'sun').status === 'open_snatch', 'missed 21:00 → open for snatch');
+  ok(L.actions.kidClaim(st, T('2026-11-29T21:20'), '2026-11-28', 'k0', 'sun', 'k0'), 'owner can take it back after 21:00');
+  ok(!L.actions.kidClaim(st, T('2026-11-29T21:21'), '2026-11-28', 'k0', 'sun', 'k1'), 'sibling cannot take it once the owner did');
+  ok(L.dayView(st, '2026-11-28', 'k0', 'sun', T('2026-11-29T21:22')).s === 'reclaimed', 'owner sees "taken back"');
+  L.actions.kidDone(st, T('2026-11-29T21:40'), '2026-11-28', 'k0', 'sun', 'k0');
+  L.actions.approve(st, T('2026-11-29T22:00'), '2026-11-28', 'k0', 'sun');
+  ok(L.weekEarnings(st, '2026-11-28', 'k0') === Math.round(10 / 7 * 100) / 100, 'owner earns the day after taking it back');
+  ok(L.weekEarnings(st, '2026-11-28', 'k1') === 0, 'sibling earns nothing for it');
+  ok(L.dayView(st, '2026-11-28', 'k0', 'sun', T('2026-11-29T22:01')).s === 'approved', 'shows as approved for the owner');
+  // full week still possible
+  ['sat', 'mon', 'tue', 'wed', 'thu', 'fri'].forEach(d => L.actions.parentMarkDone(st, 0, '2026-11-28', 'k0', d));
+  ok(L.isWeekFull(st, '2026-11-28', 'k0'), 'taking it back keeps the full week');
+  // too late after 08:30
+  const st2 = baseState(T('2026-11-20T00:00'));
+  weekWith(st2, '2026-11-28', { k0: 't0' });
+  L.applyClock(st2, T('2026-11-30T08:31'));
+  ok(!L.actions.kidClaim(st2, T('2026-11-30T08:32'), '2026-11-28', 'k0', 'sun', 'k0'), 'cannot take it back after 08:30');
+  // taken back but not finished by 08:30
+  const st3 = baseState(T('2026-11-20T00:00'));
+  weekWith(st3, '2026-11-28', { k0: 't0' });
+  L.applyClock(st3, T('2026-11-29T21:01'));
+  L.actions.kidClaim(st3, T('2026-11-29T21:10'), '2026-11-28', 'k0', 'sun', 'k0');
+  L.applyClock(st3, T('2026-11-30T08:31'));
+  ok(L.getDay(st3, '2026-11-28', 'k0', 'sun').status === 'not_done', 'taken back but not done by 08:30 → not done');
 }
 
 /* ---------- claimed but not finished by 08:30 ---------- */

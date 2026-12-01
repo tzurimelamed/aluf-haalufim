@@ -133,7 +133,7 @@
   function trophySvg() {
     return `<svg viewBox="0 0 64 64" width="64" height="64"><path d="M18 8h28v10c0 10-6 18-14 18S18 28 18 18z" fill="#E8A93C"/><path d="M18 12H9c0 9 5 14 11 15M46 12h9c0 9-5 14-11 15" fill="none" stroke="#E8A93C" stroke-width="4" stroke-linecap="round"/><rect x="28" y="36" width="8" height="10" fill="#C68A24"/><rect x="20" y="46" width="24" height="8" rx="2" fill="#7B3F61"/></svg>`;
   }
-  const STATE_ICON = { approved: '✓', waiting: '⏳', fix: '!', snatch: '⚡', lost: '↗', missed: '✗', inactive: '–', pending: '', future: '', none: '' };
+  const STATE_ICON = { reclaimed: '↩', approved: '✓', waiting: '⏳', fix: '!', snatch: '⚡', lost: '↗', missed: '✗', inactive: '–', pending: '', future: '', none: '' };
 
   // The signature week track: 7 medals
   function track(st, wk, kidId, onTap) {
@@ -293,7 +293,16 @@
     } else if (v.s === 'snatch') {
       tone = 'sky';
       const why = { declined: 'ביקשת לא לבצע היום', timeout: `לא סומן ביצוע עד ${fmtT(due)}`, fix_timeout: 'התיקון לא הושלם בזמן', parent: 'ההורה העביר את המשימה' }[day.snatchReason] || '';
-      body = `<p class="state-line">⚡ המשימה של היום פתוחה לחטיפה. ${esc(why)}.</p><p class="state-sub">על יום זה לא תקבל/י כסף.</p>`;
+      const canBack = day.snatchDeadline && now < day.snatchDeadline;
+      body = `<p class="state-line">⚡ המשימה של היום פתוחה לחטיפה. ${esc(why)}.</p>
+        ${canBack ? `<p class="state-sub">עוד לא מאוחר! אפשר לקחת אותה בחזרה עד ${whenLabel(day.snatchDeadline)}, לפני שאח/ות יחטפו.</p>
+        <button class="btn-done" onclick="App.claim('${wk}','${kid.id}','${dk}')">אני לוקח/ת בחזרה ↩</button>` : `<p class="state-sub">על יום זה לא תקבל/י כסף.</p>`}`;
+    } else if (v.s === 'reclaimed') {
+      tone = 'plum';
+      body = `<p class="state-line">↩ לקחת את המשימה בחזרה. כל הכבוד!</p>
+        <div class="due"><span>להספיק עד</span><b>${whenLabel(day.snatchDeadline)}</b><em>${left(day.snatchDeadline)}</em></div>
+        <button class="btn-done" onclick="App.kidDone('${wk}','${kid.id}','${dk}')">ביצעתי ✓</button>
+        <button class="btn btn-ghost-light" onclick="App.pickPhoto('${wk}','${kid.id}','${dk}')">📷 ביצעתי + תמונה</button>`;
     } else if (v.s === 'lost') { tone = 'sky'; body = `<p class="state-line">↗ אח/ות לקח/ה את המשימה של היום.</p><p class="state-sub">על יום זה לא תקבל/י כסף.</p>`; }
     else if (v.s === 'missed') { tone = 'calm'; body = `<p class="state-line">✗ המשימה של היום סומנה כלא בוצעה.</p>`; }
 
@@ -324,13 +333,12 @@
     Object.keys(V.weeks).forEach(wk => {
       const w = V.weeks[wk];
       Object.keys(w.days).forEach(owner => {
-        if (owner === kidId) return;
         const task = L.getTask(V, w.assignments[owner]);
         if (task && !L.isKidAllowedForTask(kidId, task)) return;
         L.DAYS.forEach(d => {
           const day = w.days[owner][d.key];
           if (day.status === 'open_snatch' && !day.snatchedBy && (!day.snatchDeadline || now < day.snatchDeadline))
-            out.push({ wk, owner, dk: d.key, day, task, value: L.perDayValue(V, wk, owner) });
+            out.push({ wk, owner, dk: d.key, day, task, value: L.perDayValue(V, wk, owner), mine: owner === kidId });
         });
       });
     });
@@ -356,7 +364,7 @@
     const mine = mySnatches(kid.id);
     const todo = mine.filter(m => m.day.status === 'snatch_claimed' || (m.day.status === 'needs_fix' && m.day.snatchedBy === kid.id));
     const done = mine.filter(m => !todo.includes(m));
-    const row = (m, right) => `<li class="row"><div class="row-main"><b>${esc(m.task ? m.task.name : 'משימה')}</b><span class="muted">${L.DAY_BY_KEY[m.dk].label} · ${money(m.value)} ₪</span></div>${right}</li>`;
+    const row = (m, right) => `<li class="row"><div class="row-main"><b>${esc(m.task ? m.task.name : 'משימה')}${m.mine || m.owner === kid.id ? ' <span class="pill">שלך</span>' : ''}</b><span class="muted">${L.DAY_BY_KEY[m.dk].label} · ${money(m.value)} ₪</span></div>${right}</li>`;
 
     let html = '';
     if (todo.length) html += `<section class="plain accent-sky"><h3>חטפת — עכשיו לבצע</h3><ul class="rows">${todo.map(m => row(m, `
@@ -369,7 +377,7 @@
     html += `<section class="plain"><h3>פנויות לחטיפה</h3>`;
     html += open.length ? `<ul class="rows">${open.map(m => row(m, `
         <div class="row-actions"><span class="pill">נסגר ${whenLabel(m.day.snatchDeadline)}</span>
-        <button class="btn btn-sky btn-s" onclick="App.claim('${m.wk}','${m.owner}','${m.dk}')">אני לוקח/ת</button></div>`)).join('')}</ul>`
+        <button class="btn btn-sky btn-s" onclick="App.claim('${m.wk}','${m.owner}','${m.dk}')">${m.mine ? 'לקחת בחזרה ↩' : 'אני לוקח/ת'}</button></div>`)).join('')}</ul>`
       : `<p class="muted">אין כרגע משימות פנויות. משימה שלא בוצעה עד ${esc(V.rewardConfig.dayDeadlines[L.todayRef(now).dayKey])} נפתחת כאן עד ${esc(V.rewardConfig.snatchUntil)} למחרת.</p>`;
     html += `</section>`;
 
@@ -462,7 +470,7 @@
   }
 
   function approvalRow(p) {
-    const actor = p.day.snatchedBy ? `${esc(kidName(p.day.snatchedBy))} <span class="muted">(במקום ${esc(kidName(p.owner))})</span>` : esc(kidName(p.owner));
+    const actor = L.takenByOther(p.day, p.owner) ? `${esc(kidName(p.day.snatchedBy))} <span class="muted">(במקום ${esc(kidName(p.owner))})</span>` : esc(kidName(p.owner)) + (p.day.reclaimed ? ' <span class="muted">(לקח/ה בחזרה)</span>' : '');
     return `<li class="row approval">
       <div class="row-main"><b>${actor}</b><span class="muted">${esc(p.task ? p.task.name : '')} · ${L.DAY_BY_KEY[p.dk].label}${p.wk !== curWeek() ? ' (' + fmtDate(L.parseDateKey(p.wk)) + ')' : ''}${p.day.doneAt ? ' · סומן ' + whenLabel(p.day.doneAt) : ''}</span></div>
       <div class="row-actions">
@@ -505,7 +513,7 @@
     if (day.extension) lines.push('ביקש/ה הארכה');
     if (day.declinedAt) lines.push('הודיע/ה מראש שלא יבצע · ' + whenLabel(day.declinedAt));
     if (day.doneAt) lines.push('סומן ביצוע · ' + whenLabel(day.doneAt));
-    if (day.snatchedBy) lines.push('נחטף ע״י ' + kidName(day.snatchedBy));
+    if (day.snatchedBy) lines.push(day.snatchedBy === owner ? 'לקח/ה את המשימה בחזרה אחרי שעברה לחטיפה' : 'נחטף ע״י ' + kidName(day.snatchedBy));
     if (day.lostBy) lines.push(kidName(day.lostBy) + ' חטף/ה ולא סיים/ה בזמן');
     if (day.status === 'open_snatch') lines.push('פתוח לחטיפה עד ' + whenLabel(day.snatchDeadline));
     if (day.status === 'needs_fix') lines.push(`לתיקון: ${day.note || ''} · עד ${whenLabel(day.fixDeadline)}`);
@@ -591,7 +599,7 @@
       else if (day.status === 'approved' && day.snatchedBy) groups.done.push(item);
       else if (day.status === 'not_done' && (day.snatchReason || day.lostBy || day.notDoneReason === 'nobody_snatched')) groups.lost.push(item);
     }));
-    const line = (it, right) => `<li class="row"><div class="row-main"><b>${esc(it.task ? it.task.name : '')} · ${L.DAY_BY_KEY[it.dk].label}</b><span class="muted">של ${esc(kidName(it.owner))}${it.day.snatchedBy ? ' ← ' + esc(kidName(it.day.snatchedBy)) : ''}${it.day.lostBy ? ' · ' + esc(kidName(it.day.lostBy)) + ' לא סיים/ה' : ''}</span></div>${right || ''}</li>`;
+    const line = (it, right) => `<li class="row"><div class="row-main"><b>${esc(it.task ? it.task.name : '')} · ${L.DAY_BY_KEY[it.dk].label}</b><span class="muted">של ${esc(kidName(it.owner))}${it.day.snatchedBy ? (it.day.snatchedBy === it.owner ? ' · לקח/ה בחזרה' : ' ← ' + esc(kidName(it.day.snatchedBy))) : ''}${it.day.lostBy ? ' · ' + esc(kidName(it.day.lostBy)) + ' לא סיים/ה' : ''}</span></div>${right || ''}</li>`;
     const sec = (title, arr, right) => arr.length ? `<section class="plain"><h3>${title} <em class="count">${arr.length}</em></h3><ul class="rows">${arr.map(it => line(it, right && right(it))).join('')}</ul></section>` : '';
     const now = Date.now();
     return `${weekNav()}
